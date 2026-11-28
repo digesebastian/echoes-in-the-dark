@@ -343,7 +343,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &282965641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5139,7 +5139,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 393878759163676625, guid: 72749533651160e439f702b95b9224bd, type: 3}
       propertyPath: orthographic size
-      value: 10.59375
+      value: 8.296875
       objectReference: {fileID: 0}
     - target: {fileID: 393878759163676625, guid: 72749533651160e439f702b95b9224bd, type: 3}
       propertyPath: m_BackGroundColor.b
