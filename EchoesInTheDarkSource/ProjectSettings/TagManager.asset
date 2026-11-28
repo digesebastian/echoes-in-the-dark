@@ -23,8 +23,8 @@ TagManager:
   - Character
   - Projectile
   - Floor
-  - 
-  - 
+  - GuardCircle
+  - CoinCircle
   - 
   - 
   - 
