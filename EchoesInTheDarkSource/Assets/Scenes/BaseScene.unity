@@ -748,11 +748,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56fb64d1c48c91646b33d619853c4b4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttentionNodeManager
-  allNodes:
-  - {fileID: 200666091}
-  - {fileID: 440242038}
-  - {fileID: 714633317}
-  - {fileID: 1460898593}
 --- !u!4 &1089852157
 Transform:
   m_ObjectHideFlags: 0
@@ -3210,35 +3205,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1247133418 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 395696060636278728, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-  m_PrefabInstance: {fileID: 1754129859}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1247133421 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-  m_PrefabInstance: {fileID: 1754129859}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1247133418}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
---- !u!114 &1247133428
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1247133418}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 903f8ba0299c8344888b2bd17fa41293, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GuardKnockoutReceiver
-  behaviorAgent: {fileID: 1247133421}
 --- !u!1 &1326577062
 GameObject:
   m_ObjectHideFlags: 0
@@ -3730,26 +3696,46 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023876334092957]
-      value: Unity.Behavior Unity.Behavior.BlackboardVariable`1[[System.Single, mscorlib]]
+      propertyPath: 'managedReferences[2003672575134925287]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]], mscorlib]]'
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023879163150742]
-      value: Unity.Behavior Unity.Behavior.BlackboardVariable`1[[System.Single, mscorlib]]
+      propertyPath: 'managedReferences[2003672575134925289]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[System.Boolean,
+        mscorlib]]'
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023897269961013]
-      value: Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.Color,
-        UnityEngine.CoreModule]]
+      propertyPath: 'managedReferences[2041023876334092957]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[System.Single,
+        mscorlib]]'
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023897269961014]
-      value: Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.Color,
-        UnityEngine.CoreModule]]
+      propertyPath: 'managedReferences[2041023879163150742]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[System.Single,
+        mscorlib]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: 'managedReferences[2041023897269961013]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.Color,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: 'managedReferences[2041023897269961014]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[UnityEngine.Color,
+        UnityEngine.CoreModule]]'
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: managedReferences[2003672343899537408].Name
       value: WalkingSpeed
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: managedReferences[2003672575134925287].Name
+      value: basic_points
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: managedReferences[2003672575134925289].Name
+      value: PlayerDetectionEnabled
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: managedReferences[2041023876334092957].Name
@@ -3769,7 +3755,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 8
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: managedReferences[2003672575134925289].m_Value
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: managedReferences[2041023724441042945].m_Value
@@ -3784,20 +3774,28 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: m_BlackboardVariableOverridesList.Array.data[4]
+      propertyPath: 'm_BlackboardVariableOverridesList.Array.data[3]'
       value: 2041023876334092957
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: m_BlackboardVariableOverridesList.Array.data[5]
+      propertyPath: 'm_BlackboardVariableOverridesList.Array.data[4]'
       value: 2041023879163150742
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: m_BlackboardVariableOverridesList.Array.data[6]
+      propertyPath: 'm_BlackboardVariableOverridesList.Array.data[5]'
       value: 2041023897269961013
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: m_BlackboardVariableOverridesList.Array.data[7]
+      propertyPath: 'm_BlackboardVariableOverridesList.Array.data[6]'
       value: 2041023897269961014
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: 'm_BlackboardVariableOverridesList.Array.data[7]'
+      value: 2003672575134925287
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: 'm_BlackboardVariableOverridesList.Array.data[8]'
+      value: 2003672575134925289
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: managedReferences[2041023897269961013].m_Value.a
@@ -3832,6 +3830,22 @@ PrefabInstance:
       value: 0.4245283
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: managedReferences[2003672575134925287].GUID.m_Value0
+      value: 4645880858558696092
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: managedReferences[2003672575134925287].GUID.m_Value1
+      value: 3115428429021444997
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: managedReferences[2003672575134925289].GUID.m_Value0
+      value: 11265821462813428792
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: managedReferences[2003672575134925289].GUID.m_Value1
+      value: 3504453330239260208
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: managedReferences[2041023876334092957].GUID.m_Value0
       value: 10836390373214543505
       objectReference: {fileID: 0}
@@ -3864,19 +3878,39 @@ PrefabInstance:
       value: 11656960966322038626
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023724924174336].m_Value.Array.data[0]
+      propertyPath: managedReferences[2003672575134925287].m_Value.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: 'managedReferences[2003672575134925287].m_Value.Array.data[0]'
       value: 
       objectReference: {fileID: 200666089}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023724924174336].m_Value.Array.data[1]
+      propertyPath: 'managedReferences[2003672575134925287].m_Value.Array.data[1]'
       value: 
       objectReference: {fileID: 440242036}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023724924174336].m_Value.Array.data[2]
+      propertyPath: 'managedReferences[2003672575134925287].m_Value.Array.data[2]'
       value: 
       objectReference: {fileID: 714633315}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023724924174336].m_Value.Array.data[3]
+      propertyPath: 'managedReferences[2003672575134925287].m_Value.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1460898591}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: 'managedReferences[2041023724924174336].m_Value.Array.data[0]'
+      value: 
+      objectReference: {fileID: 200666089}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: 'managedReferences[2041023724924174336].m_Value.Array.data[1]'
+      value: 
+      objectReference: {fileID: 440242036}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: 'managedReferences[2041023724924174336].m_Value.Array.data[2]'
+      value: 
+      objectReference: {fileID: 714633315}
+    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: 'managedReferences[2041023724924174336].m_Value.Array.data[3]'
       value: 
       objectReference: {fileID: 1460898591}
     - target: {fileID: 5614354679743846095, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
@@ -3906,10 +3940,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 395696060636278728, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1247133428}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
 --- !u!1 &2079576828
 GameObject:

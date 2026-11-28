@@ -8,12 +8,6 @@ public class UICanvas : MonoBehaviour
     [SerializeField] private GameObject _panel;
     [SerializeField] private BehaviorGraphAgent[] guards;
 
-    private void Start()
-    {
-        SetGuardCircleDetection(false);
-        SetGuardPlayerDetection(true);
-    }
-
     private void Update()
     {
         if (Keyboard.current.oKey.wasPressedThisFrame) _panel.SetActive(!_panel.activeSelf);

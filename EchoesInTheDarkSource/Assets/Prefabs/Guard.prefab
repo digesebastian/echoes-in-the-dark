@@ -181,6 +181,7 @@ MonoBehaviour:
   - rid: 2041023724441042944
   - rid: 2041023724441042945
   - rid: 2003672343899537408
+  - rid: 2003672575134925288
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -195,6 +196,14 @@ MonoBehaviour:
           m_Value1: 11054770946104814510
         Name: WalkingSpeed
         m_Value: 4
+    - rid: 2003672575134925288
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11265821462813428792
+          m_Value1: 3504453330239260208
+        Name: PlayerDetectionEnabled
+        m_Value: 1
     - rid: 2041023724441042944
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
