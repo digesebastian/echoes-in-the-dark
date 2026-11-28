@@ -35,7 +35,7 @@ namespace Player
         [SerializeField] private float sprintingNoiseDelta = 0.2f;
         [SerializeField] private float sneakingNoiseDelta = 0.04f;
         
-        [SerializeField] private PlayerSpotlight spotlight;
+        [SerializeField] private Spotlight spotlight;
         
         private Animator _animator;
 

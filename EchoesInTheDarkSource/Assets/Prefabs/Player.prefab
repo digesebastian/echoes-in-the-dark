@@ -176,7 +176,7 @@ Transform:
   m_Children:
   - {fileID: 3724279906858336079}
   - {fileID: 3173710798784638808}
-  - {fileID: 457110971766389272}
+  - {fileID: 1886923156633307106}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7571226105832849551
@@ -225,7 +225,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1064980813
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8269309981894542664, guid: 88512c9299245e54089610a6dd411400, type: 3}
@@ -333,7 +333,7 @@ MonoBehaviour:
   walkingNoiseDelta: 0.08
   sprintingNoiseDelta: 0.15
   sneakingNoiseDelta: 0.04
-  spotlight: {fileID: 1222561998574530631}
+  spotlight: {fileID: 1474451079496453907}
 --- !u!114 &271773968144178313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -473,7 +473,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   walkStepInterval: 0.45
---- !u!1001 &5706053505574604452
+--- !u!1001 &6005470881346909022
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -523,37 +523,26 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9083516124875437872, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_Name
-      value: Spot Light 2D
+      value: Spotlight
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 9083516124875437872, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1222561998574530631}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
---- !u!4 &457110971766389272 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5293987339129074876, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
-  m_PrefabInstance: {fileID: 5706053505574604452}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &3540067521360968084 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9083516124875437872, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
-  m_PrefabInstance: {fileID: 5706053505574604452}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1222561998574530631
+--- !u!114 &1474451079496453907 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 5125653293077478477, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+  m_PrefabInstance: {fileID: 6005470881346909022}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3540067521360968084}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 139a6d459a04eea4cb1fbd7f96b0eca8, type: 3}
+  m_Script: {fileID: 11500000, guid: b28eeebbd414b45479001df2d94ecd22, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spotlights.PlayerSpotlight
-  initialRadius: 5
-  shadowFade: 1.5
+  m_EditorClassIdentifier: Assembly-CSharp::Spotlights.Spotlight
+--- !u!4 &1886923156633307106 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5293987339129074876, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+  m_PrefabInstance: {fileID: 6005470881346909022}
+  m_PrefabAsset: {fileID: 0}

@@ -25,7 +25,6 @@ public partial class HandleCoinCollisionAction : Action
         GameObject coinPoint = new("CoinPoint");
         coinPoint.transform.position = coin.transform.position;
         CoinPoints.Value.Add(coinPoint);
-        Debug.Log("number of coin points " + CoinPoints.Value.Count);
         
         return Status.Success;
     }

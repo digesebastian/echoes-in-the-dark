@@ -5,7 +5,7 @@ namespace Projectiles
 {
     public class CoinProjectile : ProjectileBase
     {
-        [SerializeField] private ProjectileSpotlight spotlight;
+        [SerializeField] private Spotlight spotlight;
         
         [SerializeField] private float decayTimeTotal = 2.0f;
         [SerializeField] private float spotlightMinRadius = 0.1f;

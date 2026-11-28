@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50828decc3195b04f87bb049318f78e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
-  spotlight: {fileID: 3137356003234694057}
+  spotlight: {fileID: 7228418088915551070}
   decayTimeTotal: 2
   spotlightMinRadius: 0.5
   spotlightMaxRadius: 4
@@ -280,30 +280,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 9083516124875437872, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3137356003234694057}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
---- !u!1 &6737003231175231523 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9083516124875437872, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+--- !u!114 &7228418088915551070 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5125653293077478477, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
   m_PrefabInstance: {fileID: 2553969211493875475}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3137356003234694057
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6737003231175231523}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b277a9583d7bf3b4d9edabea142104d8, type: 3}
+  m_Script: {fileID: 11500000, guid: b28eeebbd414b45479001df2d94ecd22, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spotlights.ProjectileSpotlight
-  initialRadius: 0
-  shadowFade: 0.5
+  m_EditorClassIdentifier: Assembly-CSharp::Spotlights.Spotlight
 --- !u!4 &7640779086739295151 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5293987339129074876, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
