@@ -15,6 +15,7 @@ public partial class MonitorPlayerCollisionAction : Action
     [SerializeReference] public BlackboardVariable<List<GameObject>> HighPoints;
     [SerializeReference] public BlackboardVariable<bool> IsPlayerInRadius;
     [SerializeReference] public BlackboardVariable<bool> DetectionCircleEnabled;
+    [SerializeReference] public BlackboardVariable<bool> PlayerDetectionEnabled;
 
     private Collider2D _guardCircleCollider;
     private Collider2D _guardCollider;
@@ -41,6 +42,9 @@ public partial class MonitorPlayerCollisionAction : Action
     protected override Status OnUpdate()
     {
         if (!_guardCircleCollider || !_playerCircleCollider || !_playerCollider) return Status.Failure;
+
+        if (!PlayerDetectionEnabled.Value) return Status.Running;
+        
         if (_guardCollider.IsTouching(_playerCollider))
         {
             Debug.Log("Player Caught! Game Over.");
