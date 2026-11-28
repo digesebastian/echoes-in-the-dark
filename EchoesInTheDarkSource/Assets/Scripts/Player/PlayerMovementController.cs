@@ -14,7 +14,7 @@ namespace Player
             Sprinting,
             Sneaking            
         }
-
+        
         Rigidbody2D rb;
 
         private PlayerState _playerState;
