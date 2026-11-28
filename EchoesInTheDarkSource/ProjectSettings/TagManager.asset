@@ -13,6 +13,8 @@ TagManager:
   - Rock
   - ClearLevelZone
   - Treasure
+  - CoinProjectile
+  - CoinProjectileSpotlight
   layers:
   - Default
   - TransparentFX
@@ -23,8 +25,8 @@ TagManager:
   - Character
   - Projectile
   - Floor
-  - GuardCircle
-  - CoinCircle
+  - 
+  - 
   - 
   - 
   - 

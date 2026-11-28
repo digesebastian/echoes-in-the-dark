@@ -40,7 +40,7 @@ public partial class MonitorPlayerCollisionAction : Action
 
     protected override Status OnUpdate()
     {
-        if (_guardCircleCollider == null || _playerCircleCollider == null || _playerCollider == null) return Status.Failure;
+        if (!_guardCircleCollider || !_playerCircleCollider || !_playerCollider) return Status.Failure;
         if (_guardCollider.IsTouching(_playerCollider))
         {
             Debug.Log("Player Caught! Game Over.");
@@ -51,7 +51,6 @@ public partial class MonitorPlayerCollisionAction : Action
         Collider2D colliderToUse = DetectionCircleEnabled ? _guardCircleCollider : _guardCollider;
         bool isOverlapping = colliderToUse.IsTouching(_playerCircleCollider);
         IsPlayerInRadius.Value = isOverlapping;
-        
 
         if (isOverlapping)
         {
