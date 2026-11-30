@@ -1,5 +1,9 @@
 fileFormatVersion: 2
-guid: a914811fbef99964bb29d75dca4e91e7
+<<<<<<<< HEAD:EchoesInTheDarkSource/Assets/Scripts/Guard.meta
+guid: b49a3de011451b1488ae159499d0c45d
+========
+guid: 959f7a4699a336e448ff86439757adb7
+>>>>>>>> door-update:EchoesInTheDarkSource/Assets/Scripts/Enemies.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
