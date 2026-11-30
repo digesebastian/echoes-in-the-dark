@@ -3685,10 +3685,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guard
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 3119467622328298667, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
+=======
+>>>>>>> door-update
     - target: {fileID: 4064393746889250930, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10.6
@@ -3730,6 +3733,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+<<<<<<< HEAD
       propertyPath: 'managedReferences[2041023876334092957]'
       value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[System.Single,
         mscorlib]]'
@@ -3774,10 +3778,13 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+=======
+>>>>>>> door-update
       propertyPath: managedReferences[2041023724441042945].m_Value
       value: 
       objectReference: {fileID: 328182639}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+<<<<<<< HEAD
       propertyPath: managedReferences[2041023876334092957].m_Value
       value: 7
       objectReference: {fileID: 0}
@@ -3866,6 +3873,8 @@ PrefabInstance:
       value: 11656960966322038626
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+=======
+>>>>>>> door-update
       propertyPath: 'managedReferences[2041023724924174336].m_Value.Array.data[0]'
       value: 
       objectReference: {fileID: 200666089}
@@ -3881,6 +3890,7 @@ PrefabInstance:
       propertyPath: 'managedReferences[2041023724924174336].m_Value.Array.data[3]'
       value: 
       objectReference: {fileID: 1460898591}
+<<<<<<< HEAD
     - target: {fileID: 5614354679743846095, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -3900,6 +3910,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 395696060636278728, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1247133428}
+=======
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+>>>>>>> door-update
   m_SourcePrefab: {fileID: 100100000, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
 --- !u!1 &2079576828
 GameObject:
