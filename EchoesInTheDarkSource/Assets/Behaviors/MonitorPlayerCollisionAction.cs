@@ -14,40 +14,53 @@ public partial class MonitorPlayerCollisionAction : Action
     [SerializeReference] public BlackboardVariable<GameObject> Player;
     [SerializeReference] public BlackboardVariable<List<GameObject>> HighPoints;
     [SerializeReference] public BlackboardVariable<bool> IsPlayerInRadius;
+    [SerializeReference] public BlackboardVariable<bool> PlayerDetectionEnabled;
 
     private Collider2D _guardCollider;
+    private Collider2D _playerCircleCollider;
     private Collider2D _playerCollider;
     private GameObject _chaseTargetMarker;
-    private float _catchRadius;
+    private LayerMask _obstacleLayerMask;
 
     protected override Status OnStart()
     {
-        _guardCollider = GameObject.GetComponentInChildren<CircleCollider2D>();
+        _guardCollider = GameObject.GetComponent<CircleCollider2D>();
 
-        if (Player.Value != null) _playerCollider = Player.Value.GetComponentInChildren<CircleCollider2D>();
-
+        if (Player.Value != null) _playerCircleCollider = Player.Value.GetComponentInChildren<CircleCollider2D>();
+        if (Player.Value != null) _playerCollider = Player.Value.GetComponent<BoxCollider2D>();
+        
+        _obstacleLayerMask = LayerMask.GetMask("Obstacle");
+        
         _chaseTargetMarker = new GameObject("ChaseTargetMarker");
-        _catchRadius = 1.2f;
 
         return Status.Running;
     }
 
     protected override Status OnUpdate()
     {
-        if (_guardCollider == null || _playerCollider == null) return Status.Failure;
-        float distance = Vector2.Distance(GameObject.transform.position, Player.Value.transform.position);
-        if (distance <= _catchRadius)
+        if (!_guardCollider || !_playerCircleCollider || !_playerCollider) return Status.Failure;
+
+        if (!PlayerDetectionEnabled.Value) return Status.Running;
+        
+        if (_guardCollider.IsTouching(_playerCollider))
         {
             Debug.Log("Player Caught! Game Over.");
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             return Status.Success;
         }
-
-        bool isOverlapping = _guardCollider.IsTouching(_playerCollider);
+        
+        bool isOverlapping = _guardCollider.IsTouching(_playerCircleCollider);
         IsPlayerInRadius.Value = isOverlapping;
 
         if (isOverlapping)
         {
+            // Check for walls between the player and the guard
+            RaycastHit2D hit = Physics2D.Linecast(GameObject.transform.position, Player.Value.transform.position, _obstacleLayerMask);
+            if (hit.collider != null)
+            {
+                return Status.Running;
+            }
+            
             _chaseTargetMarker.transform.position = Player.Value.transform.position;
 
             if (!HighPoints.Value.Contains(_chaseTargetMarker)) HighPoints.Value.Add(_chaseTargetMarker);
@@ -58,7 +71,6 @@ public partial class MonitorPlayerCollisionAction : Action
 
     protected override void OnEnd()
     {
-
         if (_chaseTargetMarker != null) UnityEngine.Object.Destroy(_chaseTargetMarker);
     }
 }
