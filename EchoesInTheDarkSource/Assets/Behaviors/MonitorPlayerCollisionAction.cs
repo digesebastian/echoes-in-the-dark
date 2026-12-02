@@ -14,10 +14,8 @@ public partial class MonitorPlayerCollisionAction : Action
     [SerializeReference] public BlackboardVariable<GameObject> Player;
     [SerializeReference] public BlackboardVariable<List<GameObject>> HighPoints;
     [SerializeReference] public BlackboardVariable<bool> IsPlayerInRadius;
-    [SerializeReference] public BlackboardVariable<bool> DetectionCircleEnabled;
     [SerializeReference] public BlackboardVariable<bool> PlayerDetectionEnabled;
 
-    private Collider2D _guardCircleCollider;
     private Collider2D _guardCollider;
     private Collider2D _playerCircleCollider;
     private Collider2D _playerCollider;
@@ -26,8 +24,7 @@ public partial class MonitorPlayerCollisionAction : Action
 
     protected override Status OnStart()
     {
-        _guardCircleCollider = GameObject.GetComponentInChildren<CircleCollider2D>();
-        _guardCollider = GameObject.GetComponent<BoxCollider2D>();
+        _guardCollider = GameObject.GetComponent<CircleCollider2D>();
 
         if (Player.Value != null) _playerCircleCollider = Player.Value.GetComponentInChildren<CircleCollider2D>();
         if (Player.Value != null) _playerCollider = Player.Value.GetComponent<BoxCollider2D>();
@@ -41,7 +38,7 @@ public partial class MonitorPlayerCollisionAction : Action
 
     protected override Status OnUpdate()
     {
-        if (!_guardCircleCollider || !_playerCircleCollider || !_playerCollider) return Status.Failure;
+        if (!_guardCollider || !_playerCircleCollider || !_playerCollider) return Status.Failure;
 
         if (!PlayerDetectionEnabled.Value) return Status.Running;
         
@@ -51,9 +48,8 @@ public partial class MonitorPlayerCollisionAction : Action
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             return Status.Success;
         }
-
-        Collider2D colliderToUse = DetectionCircleEnabled ? _guardCircleCollider : _guardCollider;
-        bool isOverlapping = colliderToUse.IsTouching(_playerCircleCollider);
+        
+        bool isOverlapping = _guardCollider.IsTouching(_playerCircleCollider);
         IsPlayerInRadius.Value = isOverlapping;
 
         if (isOverlapping)
@@ -75,7 +71,6 @@ public partial class MonitorPlayerCollisionAction : Action
 
     protected override void OnEnd()
     {
-
         if (_chaseTargetMarker != null) UnityEngine.Object.Destroy(_chaseTargetMarker);
     }
 }
