@@ -748,11 +748,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56fb64d1c48c91646b33d619853c4b4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttentionNodeManager
-  allNodes:
-  - {fileID: 200666091}
-  - {fileID: 440242038}
-  - {fileID: 714633317}
-  - {fileID: 1460898593}
 --- !u!4 &1089852157
 Transform:
   m_ObjectHideFlags: 0
@@ -3989,7 +3984,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -4830593183265662996, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1102006551792864118, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_Radius
