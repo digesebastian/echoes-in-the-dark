@@ -7,7 +7,7 @@ using Action = Unity.Behavior.Action;
 [Serializable, Unity.Properties.GeneratePropertyBag]
 [NodeDescription(
     name: "Move To 2D",
-    story: "Move [Agent] to [TargetPosition]",
+    story: "Move [Agent] to [TargetPosition] with [Speed]",
     category: "Action/Navigation",
     id: "f2b3c4d5e6a17890123456789abcdef1")]
 public partial class MoveTo2DAction : Action
@@ -18,7 +18,6 @@ public partial class MoveTo2DAction : Action
     [SerializeReference] public BlackboardVariable<float> Speed;
     
     // Direct block inputs
-    public float speed = 2.5f;
     public float stoppingDistance = 0.25f;
 
     [Tooltip("How often (in seconds) to recalculate the A* path while moving (useful when chasing a moving target)")]
@@ -107,13 +106,13 @@ public partial class MoveTo2DAction : Action
 
         Vector2 dir = (waypoint - currentPos).normalized;
 
-        if (_rb2d != null && !_rb2d.isKinematic)
+        if (_rb2d != null && _rb2d.bodyType == RigidbodyType2D.Dynamic)
         {
-            _rb2d.linearVelocity = dir * speed;
+            _rb2d.linearVelocity = dir * Speed;
         }
         else
         {
-            Agent.Value.transform.position = Vector2.MoveTowards(currentPos, waypoint, speed * Time.deltaTime);
+            Agent.Value.transform.position = Vector2.MoveTowards(currentPos, waypoint, Speed * Time.deltaTime);
         }
 
         UpdateFacing(dir);
