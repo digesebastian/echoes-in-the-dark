@@ -6,6 +6,7 @@ namespace Projectiles
     {
         protected Rigidbody2D rb;
 
+        // ReSharper disable Unity.PerformanceAnalysis
         public virtual void Throw(Vector2 target, float velocity)
         {
             rb = GetComponent<Rigidbody2D>();

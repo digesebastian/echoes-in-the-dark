@@ -14,22 +14,38 @@ namespace Player
         [SerializeField] private Sprite[] chargeBarSprites;
         [SerializeField] private float maxChargeTime = 1f;
         [SerializeField] private float pauseTimeAtMaxCharge = 0.3f;
-
+        
+        // Whether to use coin cooldown
+        [SerializeField] private bool useCoinCooldown = false;
+        [SerializeField] private bool useLimitedNumberOfCoins = true;
+        [SerializeField] private int startingCoins = 2;
+        // Coin cooldown in seconds
+        [SerializeField] private float coinCooldown = 2f;
+        
         private SpriteRenderer _chargeBarRenderer;
         private PlayerState _playerState;
         private float _throwForce = 0;
         private float _throwKeyHeldTime = 0;
-        
+        private float _coinCooldownLeft = 0;
 
         private void Awake()
         {
             _playerState = GetComponent<PlayerState>();
+            _playerState.CurrentCoins = startingCoins;
             _chargeBarRenderer = chargeBar.GetComponent<SpriteRenderer>();
         }
 
         // Update is called once per frame
         private void Update()
         {
+            if (useCoinCooldown && _coinCooldownLeft > 0)
+            {
+                _coinCooldownLeft -= Time.deltaTime;
+                return;
+            }
+            
+            if (useLimitedNumberOfCoins && _playerState.CurrentCoins == 0) return;
+            
             if (Keyboard.current.enterKey.wasPressedThisFrame)
             {
                 chargeBar.SetActive(true);
@@ -57,6 +73,15 @@ namespace Player
             {
                 chargeBar.SetActive(false);
                 ThrowObject(_throwForce * throwForceMax);
+
+                if (useCoinCooldown)
+                {
+                    _coinCooldownLeft = coinCooldown;
+                }
+                if (useLimitedNumberOfCoins)
+                {
+                    _playerState.CurrentCoins--;
+                }
             }
         }
 
