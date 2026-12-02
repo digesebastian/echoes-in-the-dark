@@ -14,8 +14,6 @@ public partial class SetSpriteColorAction : Action
 
     protected override Status OnStart()
     {
-        Debug.Log($"[{Self.Value.name}] SetSpriteColor -> {Color.Value}");
-        
         SpriteRenderer spriteRenderer = Self.Value.GetComponent<SpriteRenderer>();
         Light2D light2D = Self.Value.GetComponentInChildren<Light2D>();
         if (!spriteRenderer || !light2D)  return Status.Failure;
