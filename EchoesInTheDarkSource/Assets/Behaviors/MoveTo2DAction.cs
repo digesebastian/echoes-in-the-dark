@@ -1,5 +1,6 @@
 using System;
 using Player;
+using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
 using Action = Unity.Behavior.Action;
@@ -20,7 +21,10 @@ public partial class MoveTo2DAction : Action
     [SerializeReference] public BlackboardVariable<GameObject> FootstepPrefab;
     
     // Direct block inputs
-    public float stoppingDistance = 0.2f;
+    public float stoppingDistance = 0.25f;
+
+    [Tooltip("How often (in seconds) to recalculate the A* path while moving (useful when chasing a moving target)")]
+    public float repathInterval = 0.35f;
 
     private Rigidbody2D _rb2d;
     
@@ -30,6 +34,11 @@ public partial class MoveTo2DAction : Action
     private static readonly int PreviousHorizontalMovement = Animator.StringToHash("PreviousHorizontalMovement");
     private static readonly int PreviousVerticalMovement = Animator.StringToHash("PreviousVerticalMovement");
     private static readonly int IsMoving = Animator.StringToHash("IsMoving");
+    
+    private List<Vector2> _path;
+    private int _currentWaypointIndex;
+    private float _repathTimer;
+    private Vector2 _lastGoalPos;
 
     private Vector2 _facingDirection = Vector2.zero;
     private Vector2 _lastStepPos;
@@ -44,6 +53,17 @@ public partial class MoveTo2DAction : Action
         
         _lastStepPos = Agent.Value.transform.position;
 
+        _repathTimer = 0f;
+        if (!RecalculatePath())
+        {
+            Vector2 startPos = Agent.Value.transform.position;
+            Vector2 goalPos = TargetPosition.Value;
+            if (Vector2.Distance(startPos, goalPos) <= stoppingDistance)
+                return Status.Success;
+
+            return Status.Failure;
+        }
+
         return Status.Running;
     }
 
@@ -53,20 +73,46 @@ public partial class MoveTo2DAction : Action
             return Status.Failure;
 
         Vector2 currentPos = Agent.Value.transform.position;
-        Vector2 target = TargetPosition.Value;
-        float distance = Vector2.Distance(currentPos, target);
+        Vector2 currentGoal = TargetPosition.Value;
 
-        // Check arrival
-        if (distance <= stoppingDistance)
+        // Check overall arrival at final destination
+        if (Vector2.Distance(currentPos, currentGoal) <= stoppingDistance)
         {
-            if (_rb2d != null)
-                _rb2d.linearVelocity = Vector2.zero;
-            
-            PlaceFootstep();
+            StopMovement();
             return Status.Success;
         }
 
-        Vector2 dir = (target - currentPos).normalized;
+        // Periodically recalculate A* path if the target moved (e.g., chasing the player)
+        _repathTimer += Time.deltaTime;
+        if (_repathTimer >= repathInterval && Vector2.Distance(currentGoal, _lastGoalPos) > 0.25f)
+        {
+            _repathTimer = 0f;
+            RecalculatePath();
+        }
+
+        if (_path == null || _currentWaypointIndex >= _path.Count)
+        {
+            StopMovement();
+            return Status.Success;
+        }
+
+        Vector2 waypoint = _path[_currentWaypointIndex];
+        float distance = Vector2.Distance(currentPos, waypoint);
+
+        // Advance to next waypoint along the A* path
+        if (distance <= stoppingDistance)
+        {
+            _currentWaypointIndex++;
+            if (_currentWaypointIndex >= _path.Count)
+            {
+                StopMovement();
+                PlaceFootstep();
+                return Status.Success;
+            }
+            waypoint = _path[_currentWaypointIndex];
+        }
+
+        Vector2 dir = (waypoint - currentPos).normalized;
         _facingDirection = dir;
 
         if (_rb2d != null && _rb2d.bodyType == RigidbodyType2D.Dynamic)
@@ -82,6 +128,38 @@ public partial class MoveTo2DAction : Action
         UpdateAnimator(_facingDirection);
 
         return Status.Running;
+    }
+
+    private bool RecalculatePath()
+    {
+        Vector2 startPos = Agent.Value.transform.position;
+        Vector2 goalPos = TargetPosition.Value;
+        _lastGoalPos = goalPos;
+
+        if (GridPathfinder2D.Instance != null)
+        {
+            List<Vector2> newPath = GridPathfinder2D.Instance.FindPath(startPos, goalPos);
+            if (newPath != null && newPath.Count > 0)
+            {
+                _path = newPath;
+                // Skip index 0 if the guard is already standing right on the first node
+                _currentWaypointIndex = (_path.Count > 1 && Vector2.Distance(startPos, _path[0]) < stoppingDistance) ? 1 : 0;
+                return true;
+            }
+            return false;
+        }
+        else
+        {
+            _path = new List<Vector2> { goalPos };
+            _currentWaypointIndex = 0;
+            return true;
+        }
+    }
+
+    private void StopMovement()
+    {
+        if (_rb2d != null)
+            _rb2d.linearVelocity = Vector2.zero;
     }
 
     private void UpdateAnimator(Vector2 direction)
@@ -104,8 +182,7 @@ public partial class MoveTo2DAction : Action
 
     protected override void OnEnd()
     {
-        if (_rb2d != null)
-            _rb2d.linearVelocity = Vector2.zero;
+        StopMovement();
         
         _animator.SetBool(IsMoving, false);
         _animator.SetFloat(PreviousHorizontalMovement, _facingDirection.x);
