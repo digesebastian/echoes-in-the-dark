@@ -1,4 +1,4 @@
-﻿using Spotlights;
+using Spotlights;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;

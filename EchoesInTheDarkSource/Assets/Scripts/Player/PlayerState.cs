@@ -1,5 +1,5 @@
-using Unity.Behavior;
 using UnityEngine;
+using Unity.Behavior;
 
 namespace Player
 {
