@@ -158,7 +158,7 @@ MonoBehaviour:
   maxDistance: 20
   wallLayers:
     serializedVersion: 2
-    m_Bits: 2048
+    m_Bits: 0
   playerLayer:
     serializedVersion: 2
     m_Bits: 64

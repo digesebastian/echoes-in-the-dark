@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(LineRenderer))]
 public class LaserEmitter : MonoBehaviour
@@ -144,6 +145,7 @@ public class LaserEmitter : MonoBehaviour
                 _lastDetectionTime = Time.time;
                 Debug.Log($"[LaserEmitter] {gameObject.name} detected player!");
                 OnPlayerDetected?.Invoke();
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             }
         }
     }

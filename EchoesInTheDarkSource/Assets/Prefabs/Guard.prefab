@@ -167,7 +167,12 @@ MonoBehaviour:
   - rid: 2041023724441042944
   - rid: 2041023724441042945
   - rid: 2003672343899537408
-  - rid: 2003672575134925288
+  - rid: 2041023876334092957
+  - rid: 2041023879163150742
+  - rid: 2041023897269961013
+  - rid: 2041023897269961014
+  - rid: 2003672575134925287
+  - rid: 2003672575134925289
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -182,7 +187,19 @@ MonoBehaviour:
           m_Value1: 11054770946104814510
         Name: WalkingSpeed
         m_Value: 4
-    - rid: 2003672575134925288
+    - rid: 2003672575134925287
+      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 4645880858558696092
+          m_Value1: 3115428429021444997
+        Name: basic_points
+        m_Value:
+        - {fileID: 0}
+        - {fileID: 0}
+        - {fileID: 0}
+        - {fileID: 0}
+    - rid: 2003672575134925289
       type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -206,6 +223,38 @@ MonoBehaviour:
           m_Value1: 8871348875618418941
         Name: Player
         m_Value: {fileID: 0}
+    - rid: 2041023876334092957
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10836390373214543505
+          m_Value1: 140142153755535095
+        Name: RunningSpeed
+        m_Value: 7
+    - rid: 2041023879163150742
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14995554005351191030
+          m_Value1: 15309820785919772082
+        Name: KnockoutDuration
+        m_Value: 2
+    - rid: 2041023897269961013
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Color, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3654334758017614417
+          m_Value1: 9700278912198203573
+        Name: Red
+        m_Value: {r: 0, g: 0, b: 0, a: 0}
+    - rid: 2041023897269961014
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Color, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11026090713016394183
+          m_Value1: 11656960966322038626
+        Name: Gray
+        m_Value: {r: 0.4245283, g: 0.374466, b: 0.374466, a: 0}
 --- !u!114 &-7923625430151772349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -638,15 +687,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_Color.b
-      value: 1
+      value: 0.18553928
       objectReference: {fileID: 0}
     - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_Color.g
-      value: 1
+      value: 0.18553928
       objectReference: {fileID: 0}
     - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_Color.r
-      value: 1
+      value: 0.9547169
       objectReference: {fileID: 0}
     - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_PointLightOuterRadius
