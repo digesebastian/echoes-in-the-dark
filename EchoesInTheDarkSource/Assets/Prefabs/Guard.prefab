@@ -36,7 +36,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 786299124333006408}
   - {fileID: 7774774085910480207}
   - {fileID: 8038515614569941660}
   - {fileID: 4556173062581951045}
@@ -188,7 +187,8 @@ MonoBehaviour:
         Name: WalkingSpeed
         m_Value: 4
     - rid: 2003672575134925287
-      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject,
+          UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 4645880858558696092
@@ -664,7 +664,7 @@ PrefabInstance:
       value: 895801471
       objectReference: {fileID: 0}
     - target: {fileID: 8198455313302390455, guid: b10cbcaba78b5534c90e580e77b8b148, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
     m_RemovedComponents: []
@@ -785,3 +785,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spotlights.Spotlight
   initialRadius: 5
   shadowFade: 1.5
+=======
+>>>>>>> main

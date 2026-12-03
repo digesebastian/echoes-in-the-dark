@@ -22,7 +22,7 @@ TagManager:
   - Obstacle
   - Water
   - UI
-  - Character
+  - Guard
   - Projectile
   - Floor
   - Minimap
@@ -61,8 +61,11 @@ TagManager:
   - name: Walls
     uniqueID: 2993939877
     locked: 0
-  - name: Character
+  - name: Guard
     uniqueID: 3229986483
+    locked: 0
+  - name: Player
+    uniqueID: 2278948639
     locked: 0
   m_RenderingLayers:
   - Default

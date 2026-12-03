@@ -79,6 +79,7 @@ public partial class MoveTo2DAction : Action
         if (Vector2.Distance(currentPos, currentGoal) <= stoppingDistance)
         {
             StopMovement();
+            PlaceFootstep();
             return Status.Success;
         }
 
@@ -106,7 +107,6 @@ public partial class MoveTo2DAction : Action
             if (_currentWaypointIndex >= _path.Count)
             {
                 StopMovement();
-                PlaceFootstep();
                 return Status.Success;
             }
             waypoint = _path[_currentWaypointIndex];
