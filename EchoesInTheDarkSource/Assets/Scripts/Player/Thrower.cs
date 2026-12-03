@@ -14,9 +14,9 @@ namespace Player
         private float _lastDiagonalTime;
         
         [SerializeField] private ProjectileBase projectilePrefab;
-        [SerializeField] private float throwForceMax = 10f;
         [SerializeField] private GameObject chargeBar;
         [SerializeField] private Sprite[] chargeBarSprites;
+        [SerializeField] private float throwForceMax = 10f;
         [SerializeField] private float maxChargeTime = 1f;
         [SerializeField] private float pauseTimeAtMaxCharge = 0.3f;
         
@@ -44,17 +44,19 @@ namespace Player
         // Update is called once per frame
         private void Update()
         {
-            if (useCoinCooldown && _coinCooldownLeft > 0)
+            if (ChargeOnCooldown())
             {
                 _coinCooldownLeft -= Time.deltaTime;
-                return;
             }
-            
-            if (useLimitedNumberOfCoins && _playerState.CurrentCoins == 0) return;
             
             if (throwAction.WasPressedThisFrame())
             {
                 chargeBar.SetActive(true);
+                GrayOutChargeBar(!ChargeOnCooldown());
+                if (OutOfCoins())
+                {
+                    ShowEmptyChargeBar();
+                }
                 _throwForce = 0;
                 _throwKeyHeldTime = 0;
                 return;
@@ -71,7 +73,15 @@ namespace Player
                 
                 // Update charge bar sprite
                 int frameIndex = Mathf.RoundToInt(chargePercent * (chargeBarSprites.Length - 1));
-                _chargeBarRenderer.sprite = chargeBarSprites[frameIndex];
+                if (OutOfCoins())
+                {
+                    ShowEmptyChargeBar();
+                }
+                else
+                {
+                    _chargeBarRenderer.sprite = chargeBarSprites[frameIndex];
+                }
+                GrayOutChargeBar(ChargeOnCooldown());
                 
                 // Update last valid throw direction
                 Vector2 newThrowDirection = throwAction.ReadValue<Vector2>().normalized;
@@ -97,6 +107,11 @@ namespace Player
             if (throwAction.WasReleasedThisFrame())
             {
                 chargeBar.SetActive(false);
+                if (ChargeOnCooldown() || OutOfCoins())
+                {
+                    return;
+                }
+                
                 ThrowObject(_throwForce * throwForceMax, _throwDirection);
 
                 if (useCoinCooldown)
@@ -116,6 +131,26 @@ namespace Player
 
             ProjectileBase projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
             projectile.Throw(target, 10f);
+        }
+
+        private bool ChargeOnCooldown()
+        {
+            return useCoinCooldown && _coinCooldownLeft > 0;
+        }
+
+        private bool OutOfCoins()
+        {
+            return useLimitedNumberOfCoins && _playerState.CurrentCoins == 0;
+        }
+
+        private void GrayOutChargeBar(bool shouldGrayOut)
+        {
+            _chargeBarRenderer.color = shouldGrayOut ? Color.gray2 : Color.white;
+        }
+        
+        private void ShowEmptyChargeBar()
+        {
+            _chargeBarRenderer.sprite = chargeBarSprites[0];
         }
     }
 }

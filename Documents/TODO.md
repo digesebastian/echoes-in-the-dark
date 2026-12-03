@@ -17,9 +17,9 @@
 - [] v2
 	- [] create curve for thrown coin
 	- [x] limit how often/much you can throw coins
-	- [] add graphic showing you cannot throw more coins atm
+	- [x] add graphic showing you cannot throw more coins atm
 	- [x] move coin throwing controls to arrow keys
-	- [] Keep charge bar lit
+	- [x] Keep charge bar lit
 
 ## Footsteps
 
