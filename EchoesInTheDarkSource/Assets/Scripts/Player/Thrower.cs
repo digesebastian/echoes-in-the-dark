@@ -7,6 +7,12 @@ namespace Player
 {
     public class Thrower : MonoBehaviour
     {
+        public InputAction throwAction;
+        private Vector2 _throwDirection;
+        // Variables for managing diagonal throwing
+        private const float DiagonalGraceTime = 0.08f;
+        private float _lastDiagonalTime;
+        
         [SerializeField] private ProjectileBase projectilePrefab;
         [SerializeField] private float throwForceMax = 10f;
         [SerializeField] private GameObject chargeBar;
@@ -20,12 +26,6 @@ namespace Player
         [SerializeField] private int startingCoins = 2;
         // Coin cooldown in seconds
         [SerializeField] private float coinCooldown = 2f;
-        
-        public InputAction throwAction;
-        private Vector2 _throwDirection;
-        // Variables for managing diagonal throwing
-        private const float DiagonalGraceTime = 0.08f;
-        private float _lastDiagonalTime;
         
         private SpriteRenderer _chargeBarRenderer;
         private PlayerState _playerState;
