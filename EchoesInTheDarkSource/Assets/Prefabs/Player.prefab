@@ -369,6 +369,60 @@ MonoBehaviour:
   - {fileID: 5223151454623392128, guid: edc60c710d58bfc4dad4a0dc50a29e75, type: 3}
   maxChargeTime: 0.7
   pauseTimeAtMaxCharge: 0.3
+  useCoinCooldown: 0
+  useLimitedNumberOfCoins: 1
+  startingCoins: 2
+  coinCooldown: 2
+  throwAction:
+    m_Name: Throw
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 176270c8-0e1b-481f-9718-e2bec8bf4459
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 2D Vector
+      m_Id: 6fb8fd8e-55b6-4304-a651-85ae5bccaccf
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Throw
+      m_Flags: 4
+    - m_Name: up
+      m_Id: ba94c3bd-b71b-4a23-bf09-97064bc025af
+      m_Path: <Keyboard>/upArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Throw
+      m_Flags: 8
+    - m_Name: down
+      m_Id: e9681308-178f-4c2e-adba-79038851b825
+      m_Path: <Keyboard>/downArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Throw
+      m_Flags: 8
+    - m_Name: left
+      m_Id: 3b835e40-8ed8-466c-bbee-7090bca93035
+      m_Path: <Keyboard>/leftArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Throw
+      m_Flags: 8
+    - m_Name: right
+      m_Id: 99aa44db-48da-4e94-926e-34d74f3ff842
+      m_Path: <Keyboard>/rightArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Throw
+      m_Flags: 8
+    m_Flags: 0
+    m_Priority: 0
 --- !u!50 &4192621817121935373
 Rigidbody2D:
   serializedVersion: 5
