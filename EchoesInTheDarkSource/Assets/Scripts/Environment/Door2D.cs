@@ -8,9 +8,25 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(BoxCollider2D))]
 public class Door2D : MonoBehaviour
 {
+    public enum DoorClass
+    {
+        Standard,
+        SpecialLoot
+    }
+
+    [Header("Door Classification")]
+    [Tooltip("Standard = normal room doorway; SpecialLoot = locked treasure/item room door")]
+    public DoorClass doorClass = DoorClass.Standard;
+    [Tooltip("Can the player temporarily lock this door with Q while holding a key?")]
+    public bool allowTemporaryLock = true;
+
     [Header("Door State")]
     public bool isOpen = false;
     public bool isLocked = false;
+    [Tooltip("Key ID required to permanently unlock this door when pressing E")]
+    public string requiredKeyId = "GuardKey";
+    [Tooltip("Remove the key from player inventory once used to unlock")]
+    public bool consumeKeyOnUnlock = false;
 
     [Header("Layer Settings")]
     [Tooltip("Layer when unlocked (NOT in GridPathfinder2D Unwalkable Mask so enemies path through it)")]
@@ -19,7 +35,7 @@ public class Door2D : MonoBehaviour
     public string lockedLayerName = "Obstacles";
 
     [Header("Player Interaction")]
-    [Tooltip("Key to open/close the door when standing near it")]
+    [Tooltip("Key to open/close or unlock the door when standing near it")]
     public KeyCode interactKey = KeyCode.E;
     [Tooltip("If true, doors opened by the player will also auto-close after autoCloseDelay")]
     public bool autoCloseForPlayer = false;
@@ -37,34 +53,59 @@ public class Door2D : MonoBehaviour
     public float openRotationAngle = 0f;
 
     private BoxCollider2D _solidCollider;
+    private BoxCollider2D _triggerCollider;
     private SpriteRenderer _spriteRenderer;
     private Quaternion _closedRotation;
     private Bounds _doorBounds;
     private bool _playerInRange;
+    private PlayerInventory2D _nearbyPlayerInventory;
     private int _entitiesInDoorway;
     private Coroutine _autoCloseRoutine;
+    private Coroutine _tempLockRoutine;
+    private bool _isTemporarilyLocked = false;
+
+    public bool EffectivelyLocked => isLocked || _isTemporarilyLocked;
 
     void Awake()
     {
         BoxCollider2D[] colliders = GetComponents<BoxCollider2D>();
         foreach (var col in colliders)
         {
-            if (!col.isTrigger)
-            {
+            if (!col.isTrigger && _solidCollider == null)
                 _solidCollider = col;
-                break;
-            }
+            else if (col.isTrigger && _triggerCollider == null)
+                _triggerCollider = col;
         }
 
+        // Ensure a solid (non-trigger) collider always exists to block movement when closed
         if (_solidCollider == null)
         {
             _solidCollider = gameObject.AddComponent<BoxCollider2D>();
             _solidCollider.isTrigger = false;
+            if (_triggerCollider != null)
+            {
+                _solidCollider.offset = _triggerCollider.offset;
+                _solidCollider.size = _triggerCollider.size;
+            }
+        }
+
+        // Ensure an interaction trigger collider exists
+        if (_triggerCollider == null)
+        {
+            _triggerCollider = gameObject.AddComponent<BoxCollider2D>();
+            _triggerCollider.isTrigger = true;
+            _triggerCollider.offset = _solidCollider.offset;
+            _triggerCollider.size = _solidCollider.size + new Vector2(0.5f, 0.5f);
         }
 
         _doorBounds = _solidCollider.bounds;
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         _closedRotation = transform.localRotation;
+
+        if (doorClass == DoorClass.SpecialLoot && !isOpen)
+        {
+            isLocked = true;
+        }
     }
 
     void Start()
@@ -77,9 +118,27 @@ public class Door2D : MonoBehaviour
     {
         if (_playerInRange && WasInteractPressed())
         {
+            if (_isTemporarilyLocked)
+            {
+                Debug.Log($"{name} is temporarily barred shut!");
+                return;
+            }
+
             if (isLocked)
             {
-                Debug.Log($"{name} is locked!");
+                if (_nearbyPlayerInventory != null && _nearbyPlayerInventory.HasKey(requiredKeyId))
+                {
+                    if (consumeKeyOnUnlock)
+                        _nearbyPlayerInventory.UseKey(requiredKeyId);
+
+                    SetLocked(false);
+                    SetOpen(true, triggerAutoClose: autoCloseForPlayer);
+                    Debug.Log($"{name} ({doorClass}) unlocked with {requiredKeyId}!");
+                }
+                else
+                {
+                    Debug.Log($"{name} ({doorClass}) is locked! Requires key: {requiredKeyId}");
+                }
                 return;
             }
 
@@ -101,15 +160,48 @@ public class Door2D : MonoBehaviour
         return false;
     }
 
+    public bool TriggerTemporaryLock(float duration)
+    {
+        if (!allowTemporaryLock || isLocked || _isTemporarilyLocked)
+            return false;
+
+        if (_tempLockRoutine != null)
+            StopCoroutine(_tempLockRoutine);
+
+        _tempLockRoutine = StartCoroutine(TemporaryLockRoutine(duration));
+        return true;
+    }
+
+    private IEnumerator TemporaryLockRoutine(float duration)
+    {
+        _isTemporarilyLocked = true;
+
+        if (isOpen)
+        {
+            isOpen = false;
+            ApplyDoorState(false, updateGrid: false);
+        }
+
+        SyncLayerWithLockState(updateGrid: true);
+
+        yield return new WaitForSeconds(duration);
+
+        _isTemporarilyLocked = false;
+        _tempLockRoutine = null;
+        SyncLayerWithLockState(updateGrid: true);
+    }
+
     public void ToggleDoor()
     {
-        if (isLocked) return;
+        if (EffectivelyLocked) return;
         SetOpen(!isOpen, triggerAutoClose: !isOpen && autoCloseForPlayer);
     }
 
     public void SetOpen(bool open, bool triggerAutoClose = true)
     {
+        if (open && EffectivelyLocked) return;
         if (isOpen == open) return;
+
         isOpen = open;
         ApplyDoorState(isOpen, updateGrid: true);
 
@@ -130,7 +222,7 @@ public class Door2D : MonoBehaviour
         if (isLocked == locked) return;
         isLocked = locked;
 
-        if (isLocked && isOpen)
+        if (EffectivelyLocked && isOpen)
         {
             isOpen = false;
             ApplyDoorState(false, updateGrid: false);
@@ -141,7 +233,7 @@ public class Door2D : MonoBehaviour
 
     private void SyncLayerWithLockState(bool updateGrid)
     {
-        string targetLayerName = isLocked ? lockedLayerName : unlockedLayerName;
+        string targetLayerName = EffectivelyLocked ? lockedLayerName : unlockedLayerName;
         int targetLayer = LayerMask.NameToLayer(targetLayerName);
 
         if (targetLayer != -1)
@@ -161,7 +253,10 @@ public class Door2D : MonoBehaviour
 
     private void ApplyDoorState(bool open, bool updateGrid)
     {
-        _solidCollider.enabled = !open;
+        if (_solidCollider != null)
+        {
+            _solidCollider.enabled = !open;
+        }
 
         if (_spriteRenderer != null)
         {
@@ -209,12 +304,16 @@ public class Door2D : MonoBehaviour
         if (IsPlayer(other))
         {
             _playerInRange = true;
+            _nearbyPlayerInventory = other.GetComponentInParent<PlayerInventory2D>();
+            if (_nearbyPlayerInventory != null)
+                _nearbyPlayerInventory.RegisterNearbyDoor(this);
+
             _entitiesInDoorway++;
         }
         else if (IsEnemy(other))
         {
             _entitiesInDoorway++;
-            if (enemiesCanOpen && !isLocked && !isOpen)
+            if (enemiesCanOpen && !EffectivelyLocked && !isOpen)
             {
                 SetOpen(true, triggerAutoClose: true);
             }
@@ -225,7 +324,7 @@ public class Door2D : MonoBehaviour
     {
         if (other.isTrigger) return;
 
-        if (enemiesCanOpen && !isLocked && !isOpen && IsEnemy(other))
+        if (enemiesCanOpen && !EffectivelyLocked && !isOpen && IsEnemy(other))
         {
             SetOpen(true, triggerAutoClose: true);
         }
@@ -238,6 +337,11 @@ public class Door2D : MonoBehaviour
         if (IsPlayer(other))
         {
             _playerInRange = false;
+            if (_nearbyPlayerInventory != null)
+            {
+                _nearbyPlayerInventory.UnregisterNearbyDoor(this);
+                _nearbyPlayerInventory = null;
+            }
             _entitiesInDoorway = Mathf.Max(0, _entitiesInDoorway - 1);
         }
         else if (IsEnemy(other))
