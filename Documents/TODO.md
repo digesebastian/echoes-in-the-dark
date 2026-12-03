@@ -27,6 +27,7 @@
 - [] v2 
 	- [] add individual footsteps instead of pairs
 	- [] make sound ripples emanate from each step
+	- [] place footstep a bit behind player
 
 # Nice to have
 
