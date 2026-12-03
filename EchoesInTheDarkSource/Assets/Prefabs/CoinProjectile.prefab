@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 8516000477904131480}
   m_Layer: 7
   m_Name: CoinProjectile
-  m_TagString: Untagged
+  m_TagString: Coin
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

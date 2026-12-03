@@ -12,6 +12,7 @@ TagManager:
   - Ground
   - Rock
   - Treasure
+  - Coin
   layers:
   - Default
   - TransparentFX
