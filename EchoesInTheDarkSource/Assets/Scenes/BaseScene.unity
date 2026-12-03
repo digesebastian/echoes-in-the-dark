@@ -3651,10 +3651,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guard
       objectReference: {fileID: 0}
-    - target: {fileID: 3119467622328298667, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4064393746889250930, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10.6
@@ -3801,20 +3797,16 @@ PrefabInstance:
       propertyPath: managedReferences[2041023897269961013].m_Value.a
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023897269961013].m_Value.b
+    - target: {fileID: 5866915014603290101, guid: 51da55a11a5ef544581a52d15402f1c8, type: 3}
+      propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023897269961013].m_Value.g
+    - target: {fileID: 5866915014603290101, guid: 51da55a11a5ef544581a52d15402f1c8, type: 3}
+      propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023897269961013].m_Value.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: managedReferences[2041023897269961014].m_Value.a
+    - target: {fileID: 5866915014603290101, guid: 51da55a11a5ef544581a52d15402f1c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5611053292347648286, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
@@ -3917,13 +3909,13 @@ PrefabInstance:
       propertyPath: m_Color.b
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5614354679743846095, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: m_Color.g
+    - target: {fileID: 5866915014603290101, guid: 51da55a11a5ef544581a52d15402f1c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5614354679743846095, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
-      propertyPath: m_Color.r
-      value: 1
+    - target: {fileID: 5883165870104129842, guid: 51da55a11a5ef544581a52d15402f1c8, type: 3}
+      propertyPath: m_Name
+      value: LaserEmitter
       objectReference: {fileID: 0}
     - target: {fileID: 9006395923729946344, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: m_Color.b
@@ -4030,7 +4022,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -4830593183265662996, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1102006551792864118, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_Radius
@@ -4213,3 +4205,4 @@ SceneRoots:
   - {fileID: 166224519}
   - {fileID: 1326577064}
   - {fileID: 2079576830}
+  - {fileID: 1971753364}
