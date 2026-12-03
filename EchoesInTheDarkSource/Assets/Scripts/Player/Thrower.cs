@@ -1,6 +1,5 @@
 using System;
 using Projectiles;
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,36 +7,62 @@ namespace Player
 {
     public class Thrower : MonoBehaviour
     {
+        public InputAction throwAction;
+        private Vector2 _throwDirection;
+        // Variables for managing diagonal throwing
+        private const float DiagonalGraceTime = 0.08f;
+        private float _lastDiagonalTime;
+        
         [SerializeField] private ProjectileBase projectilePrefab;
-        [SerializeField] private float throwForceMax = 10f;
         [SerializeField] private GameObject chargeBar;
         [SerializeField] private Sprite[] chargeBarSprites;
+        [SerializeField] private float throwForceMax = 10f;
         [SerializeField] private float maxChargeTime = 1f;
         [SerializeField] private float pauseTimeAtMaxCharge = 0.3f;
-
+        
+        // Whether to use coin cooldown
+        [SerializeField] private bool useCoinCooldown = false;
+        [SerializeField] private bool useLimitedNumberOfCoins = true;
+        [SerializeField] private int startingCoins = 2;
+        // Coin cooldown in seconds
+        [SerializeField] private float coinCooldown = 2f;
+        
         private SpriteRenderer _chargeBarRenderer;
         private PlayerState _playerState;
         private float _throwForce = 0;
         private float _throwKeyHeldTime = 0;
-        
+        private float _coinCooldownLeft = 0;
 
         private void Awake()
         {
             _playerState = GetComponent<PlayerState>();
+            _playerState.CurrentCoins = startingCoins;
             _chargeBarRenderer = chargeBar.GetComponent<SpriteRenderer>();
+            throwAction.Enable();
         }
 
         // Update is called once per frame
         private void Update()
         {
-            if (Keyboard.current.enterKey.wasPressedThisFrame)
+            if (ChargeOnCooldown())
+            {
+                _coinCooldownLeft -= Time.deltaTime;
+            }
+            
+            if (throwAction.WasPressedThisFrame())
             {
                 chargeBar.SetActive(true);
+                GrayOutChargeBar(!ChargeOnCooldown());
+                if (OutOfCoins())
+                {
+                    ShowEmptyChargeBar();
+                }
                 _throwForce = 0;
                 _throwKeyHeldTime = 0;
+                return;
             }
 
-            if (Keyboard.current.enterKey.isPressed)
+            if (throwAction.IsPressed())
             {
                 // Cycle charge bar state
                 float maxChargeWithPause = maxChargeTime + (pauseTimeAtMaxCharge / 2);
@@ -48,25 +73,84 @@ namespace Player
                 
                 // Update charge bar sprite
                 int frameIndex = Mathf.RoundToInt(chargePercent * (chargeBarSprites.Length - 1));
-                _chargeBarRenderer.sprite = chargeBarSprites[frameIndex];
+                if (OutOfCoins())
+                {
+                    ShowEmptyChargeBar();
+                }
+                else
+                {
+                    _chargeBarRenderer.sprite = chargeBarSprites[frameIndex];
+                }
+                GrayOutChargeBar(ChargeOnCooldown());
+                
+                // Update last valid throw direction
+                Vector2 newThrowDirection = throwAction.ReadValue<Vector2>().normalized;
+                if (newThrowDirection != Vector2.zero)
+                {
+                    bool isDiagonal = newThrowDirection.x != 0 && newThrowDirection.y != 0;
+                    if (isDiagonal)
+                    {
+                        _lastDiagonalTime = Time.time;
+                        _throwDirection = newThrowDirection;
+                    }
+                    else if ((Time.time - _lastDiagonalTime) > DiagonalGraceTime)
+                    {
+                        // Only update the throw direction after a small window,
+                        // to not override diagonal directions too soon
+                        _throwDirection = newThrowDirection;
+                    }
+                }
                 
                 _throwKeyHeldTime += Time.deltaTime;
             }
 
-            if (Keyboard.current.enterKey.wasReleasedThisFrame)
+            if (throwAction.WasReleasedThisFrame())
             {
                 chargeBar.SetActive(false);
-                ThrowObject(_throwForce * throwForceMax);
+                if (ChargeOnCooldown() || OutOfCoins())
+                {
+                    return;
+                }
+                
+                ThrowObject(_throwForce * throwForceMax, _throwDirection);
+
+                if (useCoinCooldown)
+                {
+                    _coinCooldownLeft = coinCooldown;
+                }
+                if (useLimitedNumberOfCoins)
+                {
+                    _playerState.CurrentCoins--;
+                }
             }
         }
 
-        private void ThrowObject(float throwForce)
+        private void ThrowObject(float throwForce, Vector2 direction)
         {
-            Vector2 target = (Vector2)transform.position +
-                             _playerState.FacingDirection * throwForce;
+            Vector2 target = (Vector2)transform.position + direction * throwForce;
 
             ProjectileBase projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
             projectile.Throw(target, 10f);
+        }
+
+        private bool ChargeOnCooldown()
+        {
+            return useCoinCooldown && _coinCooldownLeft > 0;
+        }
+
+        private bool OutOfCoins()
+        {
+            return useLimitedNumberOfCoins && _playerState.CurrentCoins == 0;
+        }
+
+        private void GrayOutChargeBar(bool shouldGrayOut)
+        {
+            _chargeBarRenderer.color = shouldGrayOut ? Color.gray2 : Color.white;
+        }
+        
+        private void ShowEmptyChargeBar()
+        {
+            _chargeBarRenderer.sprite = chargeBarSprites[0];
         }
     }
 }

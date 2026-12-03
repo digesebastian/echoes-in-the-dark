@@ -13,19 +13,28 @@
   - [x] Bar charges when holding down throw key, then throws when released
   - [x] Control throwing force according to bar
 - [x] Add collision for coin
-- [] create curve for thrown coin
 
-## Improving light circles
+- [] v2
+	- [] create curve for thrown coin
+	- [x] limit how often/much you can throw coins
+	- [x] add graphic showing you cannot throw more coins atm
+	- [x] move coin throwing controls to arrow keys
+	- [x] Keep charge bar lit
 
-- [] Create base class for light circles. Make player and projectile use this class
-- [] Add a clearer border to the rings of light around the player and thrown items
-- [] Add ripples going outwards from sources of light 
-- [] Add hit detection to edges of light circles
+## Footsteps
+
+- [x] v1
+- [] v2 
+	- [] add individual footsteps instead of pairs
+	- [] make sound ripples emanate from each step
+	- [] place footstep a bit behind player
 
 # Nice to have
 
+- [] Add ripples going outwards from sources of light
 
 # Bugs
 
-- [] Sprinting animation plays all frames even when taking a small step
-- [] Guards sometimes pick points that are not in their list of points
+- [x] Sprinting animation plays all frames even when taking a small step
+- [x] Guards sometimes pick points that are not in their list of points
+- [] Stunned guards kill player

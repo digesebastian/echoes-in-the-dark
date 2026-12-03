@@ -1875,6 +1875,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 11
       objectReference: {fileID: 0}
+    - target: {fileID: 7571226105832849551, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_SortingLayer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7571226105832849551, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -2016018657
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

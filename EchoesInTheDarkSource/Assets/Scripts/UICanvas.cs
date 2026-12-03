@@ -5,12 +5,12 @@ using UnityEngine.InputSystem;
 
 public class UICanvas : MonoBehaviour
 {
-    [SerializeField] private GameObject _panel;
+    [SerializeField] private GameObject panel;
     [SerializeField] private BehaviorGraphAgent[] guards;
 
     private void Update()
     {
-        if (Keyboard.current.oKey.wasPressedThisFrame) _panel.SetActive(!_panel.activeSelf);
+        if (Keyboard.current.oKey.wasPressedThisFrame) panel.SetActive(!panel.activeSelf);
     }
     
     public void SetGuardPlayerDetection(bool value)

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3173710798784638808}
   - component: {fileID: 5174061623955075497}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: AudioEars
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,7 +104,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -155,7 +155,7 @@ GameObject:
   - component: {fileID: 3580464513175300290}
   - component: {fileID: -4830593183265662996}
   - component: {fileID: 2328859103406808985}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -225,8 +225,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -1064980813
-  m_SortingLayer: 4
+  m_SortingLayerID: -2016018657
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8269309981894542664, guid: 88512c9299245e54089610a6dd411400, type: 3}
@@ -326,10 +326,10 @@ MonoBehaviour:
   sneakSpeed: 2
   walkSpeed: 5
   sprintSpeed: 8
-  noiseMin: 1
+  noiseMin: 2
   walkingNoiseMax: 4
   sprintingNoiseMax: 8
-  sneakingNoiseMax: 2
+  sneakingNoiseMax: 3
   noiseDecayRate: 0.08
   walkingNoiseDelta: 0.08
   sprintingNoiseDelta: 0.15
@@ -352,8 +352,57 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdd9bcec6eaa3d9479f0409f182729f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Thrower
+  throwAction:
+    m_Name: Throw
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 176270c8-0e1b-481f-9718-e2bec8bf4459
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 2D Vector
+      m_Id: 6fb8fd8e-55b6-4304-a651-85ae5bccaccf
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Throw
+      m_Flags: 4
+    - m_Name: up
+      m_Id: ba94c3bd-b71b-4a23-bf09-97064bc025af
+      m_Path: <Keyboard>/upArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Throw
+      m_Flags: 8
+    - m_Name: down
+      m_Id: e9681308-178f-4c2e-adba-79038851b825
+      m_Path: <Keyboard>/downArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Throw
+      m_Flags: 8
+    - m_Name: left
+      m_Id: 3b835e40-8ed8-466c-bbee-7090bca93035
+      m_Path: <Keyboard>/leftArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Throw
+      m_Flags: 8
+    - m_Name: right
+      m_Id: 99aa44db-48da-4e94-926e-34d74f3ff842
+      m_Path: <Keyboard>/rightArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Throw
+      m_Flags: 8
+    m_Flags: 0
+    m_Priority: 0
   projectilePrefab: {fileID: 3692471492693045032, guid: 4ab3d03e17992154781f0f85518c1f03, type: 3}
-  throwForceMax: 10
   chargeBar: {fileID: 3276962798955013394}
   chargeBarSprites:
   - {fileID: 6244038568430289735, guid: edc60c710d58bfc4dad4a0dc50a29e75, type: 3}
@@ -367,8 +416,13 @@ MonoBehaviour:
   - {fileID: -5874693532834850955, guid: edc60c710d58bfc4dad4a0dc50a29e75, type: 3}
   - {fileID: -1705328764115090248, guid: edc60c710d58bfc4dad4a0dc50a29e75, type: 3}
   - {fileID: 5223151454623392128, guid: edc60c710d58bfc4dad4a0dc50a29e75, type: 3}
+  throwForceMax: 10
   maxChargeTime: 0.7
   pauseTimeAtMaxCharge: 0.3
+  useCoinCooldown: 1
+  useLimitedNumberOfCoins: 0
+  startingCoins: 2
+  coinCooldown: 2
 --- !u!50 &4192621817121935373
 Rigidbody2D:
   serializedVersion: 5
@@ -606,6 +660,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3505015222913705362}
     m_Modifications:
+    - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[4]'
+      value: -2016018657
+      objectReference: {fileID: 0}
     - target: {fileID: 5293987339129074876, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -649,6 +711,10 @@ PrefabInstance:
     - target: {fileID: 9083516124875437872, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_Name
       value: Spotlight
+      objectReference: {fileID: 0}
+    - target: {fileID: 9083516124875437872, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+      propertyPath: m_TagString
+      value: PlayerSpotlight
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
