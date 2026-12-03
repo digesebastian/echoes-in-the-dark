@@ -11,7 +11,10 @@ TagManager:
   - Metal
   - Ground
   - Rock
+  - ClearLevelZone
   - Treasure
+  - CoinProjectile
+  - CoinProjectileSpotlight
   layers:
   - Default
   - TransparentFX
@@ -19,12 +22,13 @@ TagManager:
   - Obstacle
   - Water
   - UI
-  - Player
+  - Character
   - Projectile
   - Floor
-  - GuardCircle
-  - CoinCircle
-  - Walls
+  - Minimap
+  - 
+  - 
+  - 
   - 
   - 
   - 
@@ -49,10 +53,16 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Projectiles
+  - name: Projectile
     uniqueID: 2298506393
     locked: 0
-  - name: Player
+  - name: Ripples
+    uniqueID: 895801471
+    locked: 0
+  - name: Walls
+    uniqueID: 2993939877
+    locked: 0
+  - name: Character
     uniqueID: 3229986483
     locked: 0
   m_RenderingLayers:

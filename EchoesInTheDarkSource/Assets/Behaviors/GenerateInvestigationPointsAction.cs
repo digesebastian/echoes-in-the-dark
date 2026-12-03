@@ -10,7 +10,7 @@ using Random = Unity.Mathematics.Random;
 [NodeDescription(name: "Generate Investigation Points", story: "Create Investigation Points", category: "Action", id: "ee794e8e0efd52d4fb93792f0a7fa345")]
 public partial class GenerateInvestigationPointsAction : Action
 {
-    [SerializeReference] public BlackboardVariable<List<GameObject>> HighPoints;
+    [SerializeReference] public BlackboardVariable<Vector3> Origin;
     [SerializeReference] public BlackboardVariable<List<GameObject>> MidPoints;
 
     private float _searchRadius;
@@ -18,13 +18,13 @@ public partial class GenerateInvestigationPointsAction : Action
     
     protected override Status OnStart()
     {
-        if (HighPoints.Value == null || HighPoints.Value.Count == 0 || MidPoints.Value == null) 
+        if (Origin?.Value == null || MidPoints?.Value == null)
             return Status.Failure;
 
         _searchRadius = 9f;
         _pointsCount = 5;
         
-        Vector2 center = HighPoints.Value[0].transform.position;
+        Vector2 center = Origin.Value;
 
         // generate random points around the center
         for (int i = 0; i < _pointsCount; i++)
@@ -38,15 +38,6 @@ public partial class GenerateInvestigationPointsAction : Action
         }
 
         return Status.Success;
-    }
-
-    protected override Status OnUpdate()
-    {
-        return Status.Success;
-    }
-
-    protected override void OnEnd()
-    {
     }
 }
 
