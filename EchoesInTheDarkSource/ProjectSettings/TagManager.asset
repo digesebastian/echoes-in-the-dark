@@ -26,9 +26,8 @@ TagManager:
   - Projectile
   - Floor
   - Minimap
-  - 
-  - 
-  - 
+  - Walls
+  - Player
   - 
   - 
   - 
