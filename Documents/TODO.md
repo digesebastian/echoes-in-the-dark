@@ -36,3 +36,4 @@
 
 - [x] Sprinting animation plays all frames even when taking a small step
 - [x] Guards sometimes pick points that are not in their list of points
+- [] Stunned guards kill player
