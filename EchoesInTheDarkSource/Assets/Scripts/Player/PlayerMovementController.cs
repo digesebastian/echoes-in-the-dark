@@ -13,31 +13,31 @@ namespace Player
             Idle,
             Walking,
             Sprinting,
-            Sneaking            
+            Sneaking
         }
-        
+
         Rigidbody2D rb;
 
         private PlayerState _playerState;
-        
+
         public InputAction moveAction;
-        
+
         [SerializeField] private float sneakSpeed = 1f;
         [SerializeField] private float walkSpeed = 5f;
         [SerializeField] private float sprintSpeed = 8f;
-        
+
         [SerializeField] private float noiseMin = 1f;
         [SerializeField] private float walkingNoiseMax = 4f;
-        [SerializeField] private float sprintingNoiseMax = 8f; 
-        [SerializeField] private float sneakingNoiseMax = 2f; 
-        
+        [SerializeField] private float sprintingNoiseMax = 8f;
+        [SerializeField] private float sneakingNoiseMax = 2f;
+
         [SerializeField] private float noiseDecayRate = 0.1f;
         [SerializeField] private float walkingNoiseDelta = 0.1f;
         [SerializeField] private float sprintingNoiseDelta = 0.2f;
         [SerializeField] private float sneakingNoiseDelta = 0.04f;
-        
+
         [SerializeField] private Spotlight spotlight;
-        
+
         [Header("Dash Settings")]
         [SerializeField] private float dashSpeed = 20f;
         [SerializeField] private float dashDuration = 0.2f;
@@ -47,7 +47,7 @@ namespace Player
 
         private bool _canDash = true;
         private bool _isDashing;
-        
+
         private Animator _animator;
 
         private static readonly int HorizontalMovement = Animator.StringToHash("HorizontalMovement");
@@ -56,7 +56,7 @@ namespace Player
         private static readonly int IsSprinting = Animator.StringToHash("IsSprinting");
         private static readonly int PreviousHorizontalMovement = Animator.StringToHash("PreviousHorizontalMovement");
         private static readonly int PreviousVerticalMovement = Animator.StringToHash("PreviousVerticalMovement");
-        
+
         private float _horizontalMovement;
         private float _verticalMovement;
         private float _noiseEmitted;
@@ -64,12 +64,12 @@ namespace Player
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
-            
+
             _animator = GetComponent<Animator>();
             _noiseEmitted = noiseMin;
 
             _playerState = GetComponent<PlayerState>();
-            
+
             moveAction.Enable();
         }
 
@@ -79,27 +79,28 @@ namespace Player
             {
                 return; // Skip movement updates while dashing
             }
-    
-            Vector2 movementInput = moveAction.ReadValue<Vector2>();  
-            
-            if (Keyboard.current.mKey.wasPressedThisFrame && _canDash)
+
+            Vector2 movementInput = moveAction.ReadValue<Vector2>();
+
+            var keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.mKey.wasPressedThisFrame && _canDash)
             {
                 StartCoroutine(Dash(movementInput));
                 return;
-            }  
+            }
 
-            bool isMoving =  movementInput != Vector2.zero;
-            bool isSprintingInput = Keyboard.current.shiftKey.isPressed;
-            bool isSneakingInput = !isSprintingInput && Keyboard.current.spaceKey.isPressed;
+            bool isMoving = movementInput != Vector2.zero;
+            bool isSprintingInput = keyboard != null && keyboard.shiftKey.isPressed;
+            bool isSneakingInput = !isSprintingInput && keyboard != null && keyboard.spaceKey.isPressed;
 
             SpeedState currentSpeedState = GetSpeedState(isMoving, isSprintingInput, isSneakingInput);
 
             UpdateAnimator(movementInput, currentSpeedState);
             UpdateNoiseEmitted(currentSpeedState);
-            spotlight.SetRadius(_noiseEmitted); 
-                
+            spotlight.SetRadius(_noiseEmitted);
+
             float currentSpeed = GetSpeed(currentSpeedState);
-                
+
             rb.linearVelocity = currentSpeed * movementInput.normalized;
         }
 
@@ -107,14 +108,14 @@ namespace Player
         {
             if (other.CompareTag("ClearLevelZone"))
             {
-                if (_playerState.HasClaimedTreasure)
+                if (_playerState != null && _playerState.HasClaimedTreasure)
                 {
                     Debug.Log("u are winer");
                     SceneManager.LoadScene(SceneManager.GetActiveScene().name);
                 }
                 else
                 {
-                    Debug.LogWarning("This shouldn't happen");
+                    Debug.Log("Claim the treasure before clearing the level.");
                 }
             }
         }
@@ -129,7 +130,7 @@ namespace Player
             {
                 _animator.SetFloat(HorizontalMovement, direction.x);
                 _animator.SetFloat(VerticalMovement, direction.y);
-                
+
                 _playerState.FacingDirection = direction;
             }
             else
@@ -142,7 +143,7 @@ namespace Player
         private void UpdateNoiseEmitted(SpeedState speedState)
         {
             var currentNoise = _noiseEmitted;
-            
+
             // find the maximum noise emittable at this speed state
             var noiseMax = speedState switch
             {
@@ -168,7 +169,7 @@ namespace Player
                     SpeedState.Sneaking => sneakingNoiseDelta,
                     _ => 0f
                 };
-                
+
                 _noiseEmitted = Mathf.Min(currentNoise, noiseMax);
             }
         }
@@ -185,6 +186,7 @@ namespace Player
             }
             return isSneaking ? SpeedState.Sneaking : SpeedState.Walking;
         }
+
         private float GetSpeed(SpeedState state)
         {
             return state switch
@@ -195,15 +197,15 @@ namespace Player
                 _ => 0f
             };
         }
-        
+
         private IEnumerator Dash(Vector2 inputDirection)
         {
             _canDash = false;
             _isDashing = true;
 
             // Dash in the held direction, or fallback to the last facing direction if standing still
-            Vector2 dashDirection = inputDirection != Vector2.zero 
-                ? inputDirection.normalized 
+            Vector2 dashDirection = inputDirection != Vector2.zero
+                ? inputDirection.normalized
                 : _playerState.FacingDirection.normalized;
 
             rb.linearVelocity = dashDirection * dashSpeed;

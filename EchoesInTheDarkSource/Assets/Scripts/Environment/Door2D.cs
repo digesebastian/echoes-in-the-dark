@@ -53,6 +53,7 @@ public class Door2D : MonoBehaviour
     public float openRotationAngle = 0f;
 
     private BoxCollider2D _solidCollider;
+    private BoxCollider2D _triggerCollider;
     private SpriteRenderer _spriteRenderer;
     private Quaternion _closedRotation;
     private Bounds _doorBounds;
@@ -70,24 +71,37 @@ public class Door2D : MonoBehaviour
         BoxCollider2D[] colliders = GetComponents<BoxCollider2D>();
         foreach (var col in colliders)
         {
-            if (!col.isTrigger)
-            {
+            if (!col.isTrigger && _solidCollider == null)
                 _solidCollider = col;
-                break;
-            }
+            else if (col.isTrigger && _triggerCollider == null)
+                _triggerCollider = col;
         }
 
+        // Ensure a solid (non-trigger) collider always exists to block movement when closed
         if (_solidCollider == null)
         {
             _solidCollider = gameObject.AddComponent<BoxCollider2D>();
             _solidCollider.isTrigger = false;
+            if (_triggerCollider != null)
+            {
+                _solidCollider.offset = _triggerCollider.offset;
+                _solidCollider.size = _triggerCollider.size;
+            }
+        }
+
+        // Ensure an interaction trigger collider exists
+        if (_triggerCollider == null)
+        {
+            _triggerCollider = gameObject.AddComponent<BoxCollider2D>();
+            _triggerCollider.isTrigger = true;
+            _triggerCollider.offset = _solidCollider.offset;
+            _triggerCollider.size = _solidCollider.size + new Vector2(0.5f, 0.5f);
         }
 
         _doorBounds = _solidCollider.bounds;
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         _closedRotation = transform.localRotation;
 
-        // SpecialLoot doors start locked by default unless explicitly unchecked
         if (doorClass == DoorClass.SpecialLoot && !isOpen)
         {
             isLocked = true;
@@ -239,7 +253,10 @@ public class Door2D : MonoBehaviour
 
     private void ApplyDoorState(bool open, bool updateGrid)
     {
-        _solidCollider.enabled = !open;
+        if (_solidCollider != null)
+        {
+            _solidCollider.enabled = !open;
+        }
 
         if (_spriteRenderer != null)
         {

@@ -15,6 +15,7 @@ TagManager:
   - Treasure
   - CoinProjectile
   - CoinProjectileSpotlight
+  - Coin
   layers:
   - Default
   - TransparentFX
@@ -26,9 +27,8 @@ TagManager:
   - Projectile
   - Floor
   - Minimap
-  - 
-  - 
-  - 
+  - Doors
+  - Obstacles
   - 
   - 
   - 
