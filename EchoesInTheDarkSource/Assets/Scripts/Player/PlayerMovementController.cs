@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using UnityEngine.InputSystem.Controls;
 
 namespace Player
 {
@@ -21,6 +22,7 @@ namespace Player
         private PlayerState _playerState;
         
         public InputAction moveAction;
+        public bool useNoSprintControls = true;
         
         [SerializeField] private float sneakSpeed = 1f;
         [SerializeField] private float walkSpeed = 5f;
@@ -82,15 +84,15 @@ namespace Player
     
             Vector2 movementInput = moveAction.ReadValue<Vector2>();  
             
-            if (Keyboard.current.mKey.wasPressedThisFrame && _canDash)
+            if (GetDashKey().wasPressedThisFrame && _canDash)
             {
                 StartCoroutine(Dash(movementInput));
                 return;
             }  
 
             bool isMoving =  movementInput != Vector2.zero;
-            bool isSprintingInput = Keyboard.current.shiftKey.isPressed;
-            bool isSneakingInput = !isSprintingInput && Keyboard.current.spaceKey.isPressed;
+            bool isSprintingInput = !useNoSprintControls && Keyboard.current.shiftKey.isPressed;
+            bool isSneakingInput = !isSprintingInput && GetSneakKey().isPressed;
 
             SpeedState currentSpeedState = GetSpeedState(isMoving, isSprintingInput, isSneakingInput);
 
@@ -229,6 +231,16 @@ namespace Player
             }
 
             _canDash = true;
+        }
+
+        private ButtonControl GetDashKey()
+        {
+            return useNoSprintControls ? Keyboard.current.spaceKey : Keyboard.current.mKey;
+        }
+
+        private ButtonControl GetSneakKey()
+        {
+            return useNoSprintControls ? Keyboard.current.shiftKey : Keyboard.current.spaceKey;
         }
     }
 }
