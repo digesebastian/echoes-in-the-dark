@@ -246,4 +246,4 @@ MonoBehaviour:
   _playerState: {fileID: 0}
   _exitDoorPositions: []
   _tileMap: {fileID: 0}
-  _openDoorTile: {fileID: 0}
+  _openDoorTile: {fileID: 11400000, guid: 7fcad0669b2db634394ec819bf2dd322, type: 2}

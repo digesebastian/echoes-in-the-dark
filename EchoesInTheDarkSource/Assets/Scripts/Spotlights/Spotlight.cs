@@ -7,6 +7,7 @@ namespace Spotlights
     {
         [SerializeField] private float initialRadius = 5.0f;
         [SerializeField] private float shadowFade = 1.5f;
+        [SerializeField] private ParticleSystem soundRipples;
         
         private Rigidbody2D _rb;
         private Light2D _spotlight;
@@ -30,7 +31,14 @@ namespace Spotlights
         public void SetRadius(float radius)
         {
             _spotlight.pointLightOuterRadius = radius;
-            _spotlightCollider.radius = _spotlight.pointLightOuterRadius - shadowFade;
+            _spotlightCollider.radius = radius - shadowFade;
+
+            if (soundRipples)
+            {
+                var main = soundRipples.main;
+                var diameter = (radius - shadowFade) * 2f;
+                main.startSize = diameter;
+            }
         }
     }
 }
