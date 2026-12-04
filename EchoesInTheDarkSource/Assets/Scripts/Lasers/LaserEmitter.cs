@@ -40,6 +40,7 @@ public class LaserEmitter : MonoBehaviour
     [Header("Detection")]
     [SerializeField] private float detectionCooldown = 0.5f;
     public UnityEvent OnPlayerDetected;
+    public bool enablePlayerDetection = true;
 
     private LineRenderer _lineRenderer;
     private Vector3 _startPosition;
@@ -140,7 +141,7 @@ public class LaserEmitter : MonoBehaviour
         if (!isWarning && hit.collider != null)
         {
             bool hitPlayer = ((1 << hit.collider.gameObject.layer) & playerLayer) != 0;
-            if (hitPlayer && Time.time >= _lastDetectionTime + detectionCooldown)
+            if (hitPlayer && enablePlayerDetection && Time.time >= _lastDetectionTime + detectionCooldown)
             {
                 _lastDetectionTime = Time.time;
                 Debug.Log($"[LaserEmitter] {gameObject.name} detected player!");

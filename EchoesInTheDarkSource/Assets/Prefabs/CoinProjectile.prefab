@@ -49,9 +49,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   spotlight: {fileID: 7228418088915551070}
-  decayTimeTotal: 2.5
+  decayTimeTotal: 1.6
   spotlightMinRadius: 1
-  spotlightMaxRadius: 7
+  spotlightMaxRadius: 8
   spotLightRadiusDelta: 0.2
 --- !u!50 &4988823383388858831
 Rigidbody2D:
@@ -225,6 +225,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8507041363242134246}
     m_Modifications:
+    - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+      propertyPath: m_Color.b
+      value: 0.42075467
+      objectReference: {fileID: 0}
+    - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+      propertyPath: m_Color.r
+      value: 0.9852385
+      objectReference: {fileID: 0}
     - target: {fileID: 5293987339129074876, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

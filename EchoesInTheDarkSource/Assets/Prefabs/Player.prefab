@@ -679,6 +679,10 @@ PrefabInstance:
       value: 895801471
       objectReference: {fileID: 0}
     - target: {fileID: 5125653293077478477, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+      propertyPath: shadowFade
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5125653293077478477, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: soundRipples
       value: 
       objectReference: {fileID: 3165944225698345572}
