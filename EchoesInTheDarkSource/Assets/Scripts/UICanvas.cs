@@ -1,4 +1,5 @@
 using System;
+using Player;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,6 +8,7 @@ public class UICanvas : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private BehaviorGraphAgent[] guards;
+    [SerializeField] private MovementController playerController;
 
     private void Update()
     {
@@ -19,5 +21,12 @@ public class UICanvas : MonoBehaviour
         {
             guard.SetVariableValue("PlayerDetectionEnabled", value);
         }
+    }
+    
+    public void SetUseNoSprintControls(bool value)
+    {
+        if (!playerController) return;
+
+        playerController.useNoSprintControls = value;
     }
 }

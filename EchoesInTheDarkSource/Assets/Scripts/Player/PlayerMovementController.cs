@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using UnityEngine.InputSystem.Controls;
 
 namespace Player
 {
@@ -21,6 +22,8 @@ namespace Player
         private PlayerState _playerState;
 
         public InputAction moveAction;
+        public bool useNoSprintControls = true;
+        
 
         [SerializeField] private float sneakSpeed = 1f;
         [SerializeField] private float walkSpeed = 5f;
@@ -79,19 +82,18 @@ namespace Player
             {
                 return; // Skip movement updates while dashing
             }
-
-            Vector2 movementInput = moveAction.ReadValue<Vector2>();
-
-            var keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.mKey.wasPressedThisFrame && _canDash)
+    
+            Vector2 movementInput = moveAction.ReadValue<Vector2>();  
+            
+            if (GetDashKey().wasPressedThisFrame && _canDash)
             {
                 StartCoroutine(Dash(movementInput));
                 return;
             }
 
-            bool isMoving = movementInput != Vector2.zero;
-            bool isSprintingInput = keyboard != null && keyboard.shiftKey.isPressed;
-            bool isSneakingInput = !isSprintingInput && keyboard != null && keyboard.spaceKey.isPressed;
+            bool isMoving =  movementInput != Vector2.zero;
+            bool isSprintingInput = !useNoSprintControls && Keyboard.current.shiftKey.isPressed;
+            bool isSneakingInput = !isSprintingInput && GetSneakKey().isPressed;
 
             SpeedState currentSpeedState = GetSpeedState(isMoving, isSprintingInput, isSneakingInput);
 
@@ -231,6 +233,16 @@ namespace Player
             }
 
             _canDash = true;
+        }
+
+        private ButtonControl GetDashKey()
+        {
+            return useNoSprintControls ? Keyboard.current.spaceKey : Keyboard.current.mKey;
+        }
+
+        private ButtonControl GetSneakKey()
+        {
+            return useNoSprintControls ? Keyboard.current.shiftKey : Keyboard.current.spaceKey;
         }
     }
 }
