@@ -97,6 +97,9 @@ public class GridPathfinder2D : MonoBehaviour
     public List<Vector2> FindPath(Vector2 startPos, Vector2 targetPos)
     {
         if (_grid == null) return null;
+        
+        int maxIterations = 1000;
+        int iterations = 0;
 
         Node startNode = GetClosestWalkableNode(NodeFromWorldPoint(startPos));
         Node targetNode = GetClosestWalkableNode(NodeFromWorldPoint(targetPos));
@@ -108,13 +111,14 @@ public class GridPathfinder2D : MonoBehaviour
         HashSet<Node> closedSet = new HashSet<Node>();
         
         startNode.gCost = 0;
-        startNode.hCost = GetDistance(startNode, targetNode);
-        startNode.parent = null;
         
         openSet.Add(startNode);
 
         while (openSet.Count > 0)
         {
+            if (++iterations > maxIterations)
+                return null;
+            
             Node currentNode = openSet[0];
             for (int i = 1; i < openSet.Count; i++)
             {
