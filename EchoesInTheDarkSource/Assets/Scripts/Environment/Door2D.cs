@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
@@ -45,6 +46,10 @@ public class Door2D : MonoBehaviour
     public bool enemiesCanOpen = true;
     [Tooltip("Seconds after an enemy passes through before the door closes behind them (0 = stay open)")]
     public float autoCloseDelay = 2.0f;
+    [Tooltip("Seconds it takes a guard to force open a door temporarily locked by the player")]
+    public float enemyUnlockDuration = 2.5f;
+    [Tooltip("Open the door automatically as soon as the guard finishes unlocking it")]
+    public bool openAfterEnemyUnlock = true;
 
     [Header("Visuals (Optional)")]
     public Sprite closedSprite;
@@ -63,6 +68,8 @@ public class Door2D : MonoBehaviour
     private Coroutine _autoCloseRoutine;
     private Coroutine _tempLockRoutine;
     private bool _isTemporarilyLocked = false;
+
+    private readonly Dictionary<GameObject, Coroutine> _activeEnemyUnlocks = new Dictionary<GameObject, Coroutine>();
 
     public bool EffectivelyLocked => isLocked || _isTemporarilyLocked;
 
@@ -186,9 +193,93 @@ public class Door2D : MonoBehaviour
 
         yield return new WaitForSeconds(duration);
 
+        CancelAllEnemyUnlocks();
         _isTemporarilyLocked = false;
         _tempLockRoutine = null;
         SyncLayerWithLockState(updateGrid: true);
+    }
+
+    public void StartEnemyUnlock(GameObject enemy)
+    {
+        if (enemy == null || !_isTemporarilyLocked)
+            return;
+
+        if (_activeEnemyUnlocks.ContainsKey(enemy))
+            return;
+
+        GuardCooldownCircle cooldown = enemy.GetComponentInParent<GuardCooldownCircle>();
+        if (cooldown == null)
+            cooldown = enemy.GetComponentInChildren<GuardCooldownCircle>();
+
+        if (cooldown != null)
+            cooldown.StartDoorCooldown(enemyUnlockDuration);
+
+        Coroutine routine = StartCoroutine(EnemyUnlockRoutine(enemy, cooldown));
+        _activeEnemyUnlocks[enemy] = routine;
+    }
+
+    public void CancelEnemyUnlock(GameObject enemy)
+    {
+        if (enemy == null)
+            return;
+
+        if (_activeEnemyUnlocks.TryGetValue(enemy, out Coroutine routine))
+        {
+            if (routine != null)
+                StopCoroutine(routine);
+            _activeEnemyUnlocks.Remove(enemy);
+        }
+
+        GuardCooldownCircle cooldown = enemy.GetComponentInParent<GuardCooldownCircle>();
+        if (cooldown == null)
+            cooldown = enemy.GetComponentInChildren<GuardCooldownCircle>();
+
+        if (cooldown != null)
+            cooldown.StopCooldown();
+    }
+
+    private void CancelAllEnemyUnlocks()
+    {
+        foreach (var pair in _activeEnemyUnlocks)
+        {
+            if (pair.Value != null)
+                StopCoroutine(pair.Value);
+
+            if (pair.Key != null)
+            {
+                GuardCooldownCircle cooldown = pair.Key.GetComponentInParent<GuardCooldownCircle>();
+                if (cooldown == null)
+                    cooldown = pair.Key.GetComponentInChildren<GuardCooldownCircle>();
+                if (cooldown != null)
+                    cooldown.StopCooldown();
+            }
+        }
+        _activeEnemyUnlocks.Clear();
+    }
+
+    private IEnumerator EnemyUnlockRoutine(GameObject enemy, GuardCooldownCircle cooldown)
+    {
+        yield return new WaitForSeconds(enemyUnlockDuration);
+
+        _activeEnemyUnlocks.Remove(enemy);
+
+        if (cooldown != null)
+            cooldown.StopCooldown();
+
+        if (_isTemporarilyLocked)
+        {
+            if (_tempLockRoutine != null)
+            {
+                StopCoroutine(_tempLockRoutine);
+                _tempLockRoutine = null;
+            }
+
+            _isTemporarilyLocked = false;
+            SyncLayerWithLockState(updateGrid: true);
+
+            if (openAfterEnemyUnlock && !EffectivelyLocked)
+                SetOpen(true, triggerAutoClose: true);
+        }
     }
 
     public void ToggleDoor()
@@ -313,7 +404,16 @@ public class Door2D : MonoBehaviour
         else if (IsEnemy(other))
         {
             _entitiesInDoorway++;
-            if (enemiesCanOpen && !EffectivelyLocked && !isOpen)
+            GameObject enemyObj = GetEnemyRoot(other);
+
+            if (!enemiesCanOpen)
+                return;
+
+            if (_isTemporarilyLocked)
+            {
+                StartEnemyUnlock(enemyObj);
+            }
+            else if (!EffectivelyLocked && !isOpen)
             {
                 SetOpen(true, triggerAutoClose: true);
             }
@@ -324,9 +424,16 @@ public class Door2D : MonoBehaviour
     {
         if (other.isTrigger) return;
 
-        if (enemiesCanOpen && !EffectivelyLocked && !isOpen && IsEnemy(other))
+        if (enemiesCanOpen && IsEnemy(other))
         {
-            SetOpen(true, triggerAutoClose: true);
+            if (_isTemporarilyLocked)
+            {
+                StartEnemyUnlock(GetEnemyRoot(other));
+            }
+            else if (!EffectivelyLocked && !isOpen)
+            {
+                SetOpen(true, triggerAutoClose: true);
+            }
         }
     }
 
@@ -347,6 +454,7 @@ public class Door2D : MonoBehaviour
         else if (IsEnemy(other))
         {
             _entitiesInDoorway = Mathf.Max(0, _entitiesInDoorway - 1);
+            CancelEnemyUnlock(GetEnemyRoot(other));
         }
     }
 
@@ -358,5 +466,11 @@ public class Door2D : MonoBehaviour
     private bool IsEnemy(Collider2D col)
     {
         return col.GetComponentInParent<BehaviorGraphAgent>() != null;
+    }
+
+    private GameObject GetEnemyRoot(Collider2D col)
+    {
+        BehaviorGraphAgent agent = col.GetComponentInParent<BehaviorGraphAgent>();
+        return agent != null ? agent.gameObject : col.gameObject;
     }
 }

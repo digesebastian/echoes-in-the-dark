@@ -8,6 +8,8 @@ namespace Guard
     {
         [SerializeField] private BehaviorGraphAgent behaviorAgent;
         [SerializeField] private GuardKeyCarrier keyCarrier;
+        [SerializeField] private GuardCooldownCircle cooldownCircle;
+        [SerializeField] private float stunDuration = 3f;
 
         private void Awake()
         {
@@ -16,6 +18,9 @@ namespace Guard
 
             if (keyCarrier == null)
                 keyCarrier = GetComponentInParent<GuardKeyCarrier>();
+
+            if (cooldownCircle == null)
+                cooldownCircle = GetComponentInParent<GuardCooldownCircle>();
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -28,6 +33,11 @@ namespace Guard
                 return;
 
             behaviorAgent.SetVariableValue("IsKnockedOut", true);
+
+            if (cooldownCircle != null)
+            {
+                cooldownCircle.StartStunCooldown(stunDuration);
+            }
 
             if (keyCarrier != null)
             {

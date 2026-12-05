@@ -12,6 +12,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guard_Key_
       objectReference: {fileID: 0}
+    - target: {fileID: 2245901485463910028, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: testDoor
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2245901485463910028, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
+      propertyPath: testStun
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4064393746889250930, guid: c97f82f129910a34188dcdf0d95291f7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -90,5 +98,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardKeyCarrier
   keyPrefab: {fileID: 3215201237560851833, guid: b034666dda1c3544295c8156063fa2ed, type: 3}
-  keyId: GuardKey
+  keyId: MainKey
   dropOffset: {x: 0, y: 0}
