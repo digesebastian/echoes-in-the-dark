@@ -100,7 +100,7 @@ namespace Player
 
             UpdateAnimator(movementInput, currentSpeedState);
             UpdateNoiseEmitted(currentSpeedState);
-            spotlight.SetRadius(_noiseEmitted); 
+            spotlight.SetRadius(isSneakingInput ? _noiseEmitted * 0.9f : _noiseEmitted);
                 
             float currentSpeed = GetSpeed(currentSpeedState);
                 
