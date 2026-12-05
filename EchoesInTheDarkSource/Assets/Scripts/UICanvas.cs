@@ -8,6 +8,7 @@ public class UICanvas : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private BehaviorGraphAgent[] guards;
+    [SerializeField] private LaserEmitter[] lasers;
     [SerializeField] private MovementController playerController;
 
     private void Update()
@@ -20,6 +21,15 @@ public class UICanvas : MonoBehaviour
         foreach (BehaviorGraphAgent guard in guards)
         {
             guard.SetVariableValue("PlayerDetectionEnabled", value);
+        }
+    }
+    
+    public void SetLaserPlayerDetection(bool value)
+    {
+        foreach (LaserEmitter laser in lasers)
+        {
+            if (!laser) continue;
+            laser.enablePlayerDetection = value;
         }
     }
     
