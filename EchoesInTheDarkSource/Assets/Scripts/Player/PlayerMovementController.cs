@@ -7,7 +7,7 @@ using UnityEngine.InputSystem.Controls;
 
 namespace Player
 {
-    public class MovementController : MonoBehaviour
+    public class PlayerMovementController : MonoBehaviour
     {
         private enum SpeedState
         {
@@ -16,6 +16,8 @@ namespace Player
             Sprinting,
             Sneaking            
         }
+
+        public static event System.Action OnLevelClear;
         
         Rigidbody2D rb;
 
@@ -111,8 +113,7 @@ namespace Player
             {
                 if (_playerState.HasClaimedTreasure)
                 {
-                    Debug.Log("u are winer");
-                    SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                    OnLevelClear?.Invoke();
                 }
                 else
                 {

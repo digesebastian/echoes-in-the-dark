@@ -6,14 +6,29 @@ using UnityEngine.InputSystem;
 
 public class UICanvas : MonoBehaviour
 {
-    [SerializeField] private GameObject panel;
+    [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject deathScreenPanel;
+    [SerializeField] private GameObject levelClearScreenPanel;
     [SerializeField] private BehaviorGraphAgent[] guards;
     [SerializeField] private LaserEmitter[] lasers;
-    [SerializeField] private MovementController playerController;
+    [SerializeField] private PlayerMovementController playerController;
+    [SerializeField] private GameManager gameManager;
 
+    private void OnEnable()
+    {
+        GameManager.ShowDeathScreen += ShowDeathScreen;
+        GameManager.ShowLevelClearScreen += ShowLevelClearScreen;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.ShowDeathScreen -= ShowDeathScreen;
+        GameManager.ShowLevelClearScreen -= ShowLevelClearScreen;
+    }
+    
     private void Update()
     {
-        if (Keyboard.current.oKey.wasPressedThisFrame) panel.SetActive(!panel.activeSelf);
+        if (Keyboard.current.oKey.wasPressedThisFrame) settingsPanel.SetActive(!settingsPanel.activeSelf);
     }
     
     public void SetGuardPlayerDetection(bool value)
@@ -38,5 +53,20 @@ public class UICanvas : MonoBehaviour
         if (!playerController) return;
 
         playerController.useNoSprintControls = value;
+    }
+
+    private void ShowDeathScreen()
+    {
+        deathScreenPanel.SetActive(true);
+    }
+
+    public void ShowLevelClearScreen()
+    {
+        levelClearScreenPanel.SetActive(true);
+    }
+
+    public void RestartLevel()
+    {
+        gameManager.RestartLevel();
     }
 }

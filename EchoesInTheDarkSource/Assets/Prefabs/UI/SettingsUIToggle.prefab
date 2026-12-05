@@ -241,7 +241,7 @@ GameObject:
   - component: {fileID: 6366696455578586653}
   - component: {fileID: 1509019327013404169}
   m_Layer: 5
-  m_Name: CanvasToggle
+  m_Name: SettingsUIToggle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

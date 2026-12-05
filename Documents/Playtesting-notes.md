@@ -3,10 +3,15 @@
 - Guards should be able to barely not catch you when you are dashing as much as possible
 
 
-Things we should add:
+TODO:
+
+Update dashing
+
+Fix screen size, including UI canvas
 
 A point starting point for the guard which is always at the same position as him when the scene loads
 
+Clean up the behaviour tree
+
 
 Bugs:
-Player sometimes gets stuck on wall

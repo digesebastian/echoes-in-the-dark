@@ -22,6 +22,8 @@ public partial class MonitorPlayerCollisionAction : Action
     private GameObject _chaseTargetMarker;
     private LayerMask _obstacleLayerMask;
 
+    public static event System.Action OnGameOver;
+
     protected override Status OnStart()
     {
         _guardCollider = GameObject.GetComponent<CircleCollider2D>();
@@ -44,8 +46,7 @@ public partial class MonitorPlayerCollisionAction : Action
         
         if (_guardCollider.IsTouching(_playerCollider))
         {
-            Debug.Log("Player Caught! Game Over.");
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            OnGameOver?.Invoke();
             return Status.Success;
         }
         
