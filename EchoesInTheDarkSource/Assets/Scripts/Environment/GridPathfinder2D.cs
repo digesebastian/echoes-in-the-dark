@@ -106,6 +106,11 @@ public class GridPathfinder2D : MonoBehaviour
 
         List<Node> openSet = new List<Node>();
         HashSet<Node> closedSet = new HashSet<Node>();
+        
+        startNode.gCost = 0;
+        startNode.hCost = GetDistance(startNode, targetNode);
+        startNode.parent = null;
+        
         openSet.Add(startNode);
 
         while (openSet.Count > 0)
