@@ -152,13 +152,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cef18795bbf04d47a917e329960ec52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door2D
+  doorClass: 0
+  allowTemporaryLock: 1
   isOpen: 0
   isLocked: 0
+  requiredKeyId: MainKey
+  consumeKeyOnUnlock: 0
   unlockedLayerName: Default
   lockedLayerName: Obstacles
   interactKey: 101
   autoCloseForPlayer: 0
-  enemiesCanOpen: 0
+  enemiesCanOpen: 1
   autoCloseDelay: 2
   closedSprite: {fileID: -1169173295960570118, guid: 594f5c759c81aef40aab0ac44ef8a176, type: 3}
   openSprite: {fileID: -6861719130684035044, guid: 594f5c759c81aef40aab0ac44ef8a176, type: 3}

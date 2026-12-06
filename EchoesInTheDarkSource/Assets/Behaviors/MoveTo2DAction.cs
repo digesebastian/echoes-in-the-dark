@@ -52,6 +52,8 @@ public partial class MoveTo2DAction : Action
         _rb2d = Agent.Value.GetComponent<Rigidbody2D>();
         
         _lastStepPos = Agent.Value.transform.position;
+        _path = null;
+        _currentWaypointIndex = 0;
 
         _repathTimer = 0f;
         if (!RecalculatePath())
@@ -88,7 +90,11 @@ public partial class MoveTo2DAction : Action
         if (_repathTimer >= repathInterval && Vector2.Distance(currentGoal, _lastGoalPos) > 0.25f)
         {
             _repathTimer = 0f;
-            RecalculatePath();
+            if (!RecalculatePath())
+            {
+                StopMovement(); 
+                return Status.Failure;
+            }
         }
 
         if (_path == null || _currentWaypointIndex >= _path.Count)

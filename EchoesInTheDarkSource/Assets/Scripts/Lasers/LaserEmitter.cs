@@ -12,6 +12,8 @@ public class LaserEmitter : MonoBehaviour
         ContinuousSpin,
         LinearPatrol
     }
+    
+    public static event System.Action OnGameOver;
 
     [Header("Beam Settings")]
     [SerializeField] private float maxDistance = 20f;
@@ -38,14 +40,11 @@ public class LaserEmitter : MonoBehaviour
     [SerializeField] private float startOffset = 0f;
 
     [Header("Detection")]
-    [SerializeField] private float detectionCooldown = 0.5f;
-    public UnityEvent OnPlayerDetected;
     public bool enablePlayerDetection = true;
 
     private LineRenderer _lineRenderer;
     private Vector3 _startPosition;
     private float _startAngle;
-    private float _lastDetectionTime = -999f;
 
     private void Awake()
     {
@@ -141,12 +140,9 @@ public class LaserEmitter : MonoBehaviour
         if (!isWarning && hit.collider != null)
         {
             bool hitPlayer = ((1 << hit.collider.gameObject.layer) & playerLayer) != 0;
-            if (hitPlayer && enablePlayerDetection && Time.time >= _lastDetectionTime + detectionCooldown)
+            if (hitPlayer && enablePlayerDetection)
             {
-                _lastDetectionTime = Time.time;
-                Debug.Log($"[LaserEmitter] {gameObject.name} detected player!");
-                OnPlayerDetected?.Invoke();
-                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                OnGameOver?.Invoke();
             }
         }
     }
