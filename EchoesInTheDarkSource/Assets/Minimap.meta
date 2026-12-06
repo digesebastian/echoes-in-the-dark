@@ -1,9 +1,5 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:EchoesInTheDarkSource/Assets/Minimap.meta
 guid: cd4e9d7cfed3d064ba5d4a43cc6b7b80
-========
-guid: 959f7a4699a336e448ff86439757adb7
->>>>>>>> key-locking-arrow-update:EchoesInTheDarkSource/Assets/Scripts/Enemies.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

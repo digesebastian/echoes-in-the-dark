@@ -3721,6 +3721,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 393878759163676625, guid: 72749533651160e439f702b95b9224bd, type: 3}
+      propertyPath: orthographic size
+      value: 11.25
+      objectReference: {fileID: 0}
     - target: {fileID: 6325227064058360360, guid: 72749533651160e439f702b95b9224bd, type: 3}
       propertyPath: m_Name
       value: Main Camera
