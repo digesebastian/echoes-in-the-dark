@@ -1,21 +1,23 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AttentionNodeManager : MonoBehaviour
+namespace Enemies
 {
-    public static AttentionNodeManager Instance { get; private set; }
-
-    void Awake()
+    public class AttentionNodeManager : MonoBehaviour
     {
-        if (Instance != null && Instance != this)
+        public static AttentionNodeManager Instance { get; private set; }
+
+        void Awake()
         {
-            Destroy(gameObject);
-            return;
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
         }
-        Instance = this;
-    }
     
-    public List<AttentionNode> GetAvailableNodes(IReadOnlyList<AttentionNode> basicPoints)
+        public List<AttentionNode> GetAvailableNodes(IReadOnlyList<AttentionNode> basicPoints)
         {
             List<AttentionNode> available = new List<AttentionNode>();
             if (basicPoints == null) return available;
@@ -31,41 +33,42 @@ public class AttentionNodeManager : MonoBehaviour
             return available;
         }
 
-    /// <summary>
-    /// Atomically claims target node for a guard and starves the rest.
-    /// </summary>
-    public bool TryClaimNode(AttentionNode target, IReadOnlyList<AttentionNode> basicPoints)
-    {
-        if (target == null || target.isClaimed)
+        /// <summary>
+        /// Atomically claims target node for a guard and starves the rest.
+        /// </summary>
+        public bool TryClaimNode(AttentionNode target, IReadOnlyList<AttentionNode> basicPoints)
         {
-            return false;
-        }
-
-        target.Claim();
-
-        if (basicPoints != null)
-        {
-            for (int i = 0; i < basicPoints.Count; i++)
+            if (target == null || target.isClaimed)
             {
-                AttentionNode node = basicPoints[i];
-                if (node != null && node != target)
+                return false;
+            }
+
+            target.Claim();
+
+            if (basicPoints != null)
+            {
+                for (int i = 0; i < basicPoints.Count; i++)
                 {
-                    node.IncrementStarvation();
+                    AttentionNode node = basicPoints[i];
+                    if (node != null && node != target)
+                    {
+                        node.IncrementStarvation();
+                    }
                 }
             }
+
+            return true;
         }
 
-        return true;
-    }
-
-    /// <summary>
-    /// Releases a claimed node lock so other guards can target it again.
-    /// </summary>
-    public void ReleaseNode(AttentionNode node)
-    {
-        if (node != null)
+        /// <summary>
+        /// Releases a claimed node lock so other guards can target it again.
+        /// </summary>
+        public void ReleaseNode(AttentionNode node)
         {
-            node.Release();
+            if (node != null)
+            {
+                node.Release();
+            }
         }
     }
 }

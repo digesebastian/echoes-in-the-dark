@@ -8,7 +8,8 @@ public class GameManager : MonoBehaviour
     public static event Action ShowDeathScreen;
     public static event Action ShowLevelClearScreen;
 
-    [SerializeField] private MonoBehaviour playerMovementScript;
+    [SerializeField] private PlayerMovementController playerMovementScript;
+    [SerializeField] private Thrower playerThrowerScript;
     
     private bool _isGameOver = false;
 
@@ -32,10 +33,8 @@ public class GameManager : MonoBehaviour
 
         // Pause gameplay and lock player input
         Time.timeScale = 0f;
-        if (playerMovementScript)
-        {
-            playerMovementScript.enabled = false;
-        }
+        if (playerMovementScript) playerMovementScript.enabled = false;
+        if (playerThrowerScript) playerThrowerScript.enabled = false;
 
         // Show the death Screen
         ShowDeathScreen?.Invoke();
@@ -48,10 +47,8 @@ public class GameManager : MonoBehaviour
 
         // Pause gameplay and lock player input
         Time.timeScale = 0f;
-        if (playerMovementScript)
-        {
-            playerMovementScript.enabled = false;
-        }
+        if (playerMovementScript) playerMovementScript.enabled = false;
+        if (playerThrowerScript) playerThrowerScript.enabled = false;
         
         ShowLevelClearScreen?.Invoke();
     }

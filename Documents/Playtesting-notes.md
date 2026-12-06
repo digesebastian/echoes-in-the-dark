@@ -5,13 +5,17 @@
 
 TODO:
 
-Update dashing
+Update dashing, to make more noise
+
+Make shadow fade size relative to noise emitted
 
 Fix screen size, including UI canvas
 
 A point starting point for the guard which is always at the same position as him when the scene loads
 
 Clean up the behaviour tree
+
+
 
 
 Bugs:
