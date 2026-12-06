@@ -15,6 +15,7 @@ public partial class MonitorPlayerCollisionAction : Action
     [SerializeReference] public BlackboardVariable<List<GameObject>> HighPoints;
     [SerializeReference] public BlackboardVariable<bool> IsPlayerInRadius;
     [SerializeReference] public BlackboardVariable<bool> PlayerDetectionEnabled;
+    [SerializeReference] public BlackboardVariable<bool> IsKnockedOut;
 
     private Collider2D _guardCollider;
     private Collider2D _playerCircleCollider;
@@ -44,7 +45,7 @@ public partial class MonitorPlayerCollisionAction : Action
 
         if (!PlayerDetectionEnabled.Value) return Status.Running;
         
-        if (_guardCollider.IsTouching(_playerCollider))
+        if (_guardCollider.IsTouching(_playerCollider) && !IsKnockedOut.Value)
         {
             OnGameOver?.Invoke();
             return Status.Success;

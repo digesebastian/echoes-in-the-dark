@@ -27,7 +27,7 @@
 - [] v2 
 	- [] add individual footsteps instead of pairs
 	- [] make sound ripples emanate from each step
-	- [] place footstep a bit behind player
+	- [] place footstep a bit behind guard
 
 # Nice to have
 
@@ -37,4 +37,4 @@
 
 - [x] Sprinting animation plays all frames even when taking a small step
 - [x] Guards sometimes pick points that are not in their list of points
-- [] Stunned guards kill player
+- [x] Stunned guards kill player

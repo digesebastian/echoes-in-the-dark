@@ -15,12 +15,10 @@ public partial class SetSpriteColorAction : Action
     protected override Status OnStart()
     {
         SpriteRenderer spriteRenderer = Self.Value.GetComponent<SpriteRenderer>();
-        Light2D light2D = Self.Value.GetComponentInChildren<Light2D>();
-        if (!spriteRenderer || !light2D)  return Status.Failure;
+        if (!spriteRenderer) return Status.Failure;
         Color targetColor = Color.Value;
         targetColor.a = 1f;
         spriteRenderer.color = targetColor;
-        light2D.color = targetColor;
         return Status.Success;
     }
 }

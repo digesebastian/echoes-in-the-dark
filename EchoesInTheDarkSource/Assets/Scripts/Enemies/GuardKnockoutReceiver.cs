@@ -11,6 +11,8 @@ namespace Enemies
         [SerializeField] private GuardCooldownCircle cooldownCircle;
         [SerializeField] private float stunDuration = 3f;
 
+        private Rigidbody2D _rb;
+        
         private void Awake()
         {
             if (behaviorAgent == null)
@@ -21,6 +23,8 @@ namespace Enemies
 
             if (cooldownCircle == null)
                 cooldownCircle = GetComponentInParent<GuardCooldownCircle>();
+            
+            _rb = behaviorAgent.GetComponent<Rigidbody2D>(); 
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -33,6 +37,7 @@ namespace Enemies
                 return;
 
             behaviorAgent.SetVariableValue("IsKnockedOut", true);
+            _rb.bodyType = RigidbodyType2D.Kinematic;
 
             if (cooldownCircle != null)
             {
