@@ -2,7 +2,7 @@ using Projectiles;
 using Unity.Behavior;
 using UnityEngine;
 
-namespace Guard
+namespace Enemies
 {
     public class GuardKnockoutReceiver : MonoBehaviour
     {

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Enemies;
 using Unity.Behavior;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
