@@ -8,6 +8,7 @@ public class Treasure : MonoBehaviour
     [SerializeField] private Transform[] _exitDoorPositions;
     [SerializeField] private Tilemap _tileMap;
     [SerializeField] private TileBase _openDoorTile;
+    [SerializeField] private TreasurePointerArrow _pointerArrow;
 
     private Animator _animator;
     private bool _isOpened;
@@ -15,6 +16,9 @@ public class Treasure : MonoBehaviour
     private void Awake()
     {
         _animator = GetComponent<Animator>();
+
+        if (_pointerArrow == null)
+            _pointerArrow = FindFirstObjectByType<TreasurePointerArrow>();
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -28,6 +32,15 @@ public class Treasure : MonoBehaviour
                 Vector3Int doorCell = _tileMap.WorldToCell(exitDoorPos.position);
                 _tileMap.SetTile(doorCell, _openDoorTile);
             }
+
+            if (_pointerArrow != null)
+            {
+                if (_exitDoorPositions != null && _exitDoorPositions.Length > 0)
+                    _pointerArrow.SetExitDoorTarget(_exitDoorPositions[0]);
+
+                _pointerArrow.OnTreasureCollected();
+            }
+
             _animator.SetTrigger("Open");
         }
     }
