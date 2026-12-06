@@ -169,6 +169,7 @@ RectTransform:
   m_Children:
   - {fileID: 5778727397363879939}
   - {fileID: 9055265021736835589}
+  - {fileID: 571283265731840991}
   m_Father: {fileID: 940935002588611387}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
@@ -893,7 +894,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2172155673599490079
 RectTransform:
   m_ObjectHideFlags: 0
@@ -908,11 +909,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 940935002588611387}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 960, y: -3.0000916}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -48}
   m_SizeDelta: {x: 75, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &2452640596886086649
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -963,14 +964,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09d0f2cad2921414b8239ebe656e36e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreasurePointerUI
-  arrowImage: {fileID: 7344007722476804991}
-  treasure: {fileID: 0}
+  playerTransform: {fileID: 0}
+  treasureTransform: {fileID: 0}
+  exitDoorTransform: {fileID: 0}
+  arrowRect: {fileID: 2172155673599490079}
+  topCenterOffset: {x: 0, y: -48}
+  spriteUpAngleOffset: 0
   worldCamera: {fileID: 0}
-  showPointer: 0
-  hideWhenOnScreen: 1
-  rotateTowardTreasure: 1
-  topMargin: 50
-  sidePadding: 60
+  treasureCollected: 0
+  hideWhenTargetReached: 0
+  reachedDistance: 1.2
 --- !u!1 &6247323649809026037
 GameObject:
   m_ObjectHideFlags: 0
@@ -1395,8 +1398,23 @@ MonoBehaviour:
   settingsPanel: {fileID: 3896465032916512607}
   deathScreenPanel: {fileID: 3862320699800121132}
   levelClearScreenPanel: {fileID: 6247323649809026037}
-  guards: []
-  lasers: []
+  guards:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  lasers:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   playerController: {fileID: 0}
   gameManager: {fileID: 0}
 --- !u!1 &7520406268197271289
@@ -1536,6 +1554,78 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &7687542215272623174
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 571283265731840991}
+  - component: {fileID: 8015579154571692472}
+  - component: {fileID: 4187201693110044142}
+  m_Layer: 5
+  m_Name: MinimapOverlayView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &571283265731840991
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7687542215272623174}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8973559838695021151}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8015579154571692472
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7687542215272623174}
+  m_CullTransparentMesh: 1
+--- !u!114 &4187201693110044142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7687542215272623174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 8400000, guid: 382ee0a4c0b2aad40b491dfa1a9fe526, type: 2}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
 --- !u!1001 &2850575885331559328
 PrefabInstance:
   m_ObjectHideFlags: 0
