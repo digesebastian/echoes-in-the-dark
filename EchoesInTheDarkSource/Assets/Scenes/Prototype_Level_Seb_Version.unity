@@ -7910,7 +7910,7 @@ PrefabInstance:
     - target: {fileID: 7344007722476804991, guid: 8d5b7c776af0a3e4da1f3d6d973a6677, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 4861125721687342472, guid: f4e4315b63782cd4883892a5c7473bfe, type: 3}
+      objectReference: {fileID: -8280892129696796923, guid: f4e4315b63782cd4883892a5c7473bfe, type: 3}
     - target: {fileID: 7687542215272623174, guid: 8d5b7c776af0a3e4da1f3d6d973a6677, type: 3}
       propertyPath: m_IsActive
       value: 1
