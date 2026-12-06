@@ -1398,23 +1398,8 @@ MonoBehaviour:
   settingsPanel: {fileID: 3896465032916512607}
   deathScreenPanel: {fileID: 3862320699800121132}
   levelClearScreenPanel: {fileID: 6247323649809026037}
-  guards:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  lasers:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  guards: []
+  lasers: []
   playerController: {fileID: 0}
   gameManager: {fileID: 0}
 --- !u!1 &7520406268197271289
