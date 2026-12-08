@@ -13,7 +13,8 @@ public class Door2D : MonoBehaviour
     public enum DoorClass
     {
         Standard,
-        SpecialLoot
+        SpecialLoot,
+        Treasure
     }
 
     [Header("Door Classification")]
@@ -34,7 +35,7 @@ public class Door2D : MonoBehaviour
     [Tooltip("Layer when unlocked (NOT in GridPathfinder2D Unwalkable Mask so enemies path through it)")]
     public string unlockedLayerName = "Doors";
     [Tooltip("Layer when locked (MUST be in GridPathfinder2D Unwalkable Mask so enemies path around it)")]
-    public string lockedLayerName = "Obstacles";
+    public string lockedLayerName = "Obstacle";
 
     [Header("Player Interaction")]
     [Tooltip("Key to open/close or unlock the door when standing near it")]
@@ -289,6 +290,14 @@ public class Door2D : MonoBehaviour
         SetOpen(!isOpen, triggerAutoClose: !isOpen && autoCloseForPlayer);
     }
 
+    public void UnlockFromTreasure()
+    {
+        isLocked = false;
+        _isTemporarilyLocked = false;
+         
+        SetOpen(true, false);
+    }
+    
     public void SetOpen(bool open, bool triggerAutoClose = true)
     {
         if (open && EffectivelyLocked) return;

@@ -6,9 +6,11 @@ public class Treasure : MonoBehaviour
 {
     [SerializeField] private PlayerState _playerState;
     [SerializeField] private Transform[] _exitDoorPositions;
+    [SerializeField] private Door2D[] treasureDoors;
     [SerializeField] private Tilemap _tileMap;
     [SerializeField] private TileBase _openDoorTile;
     [SerializeField] private TreasurePointerArrow _pointerArrow;
+
 
     private Animator _animator;
     private bool _isOpened;
@@ -34,6 +36,13 @@ public class Treasure : MonoBehaviour
                     Vector3Int doorCell = _tileMap.WorldToCell(exitDoorPos.position);
                     _tileMap.SetTile(doorCell, _openDoorTile);
                 }
+            }
+
+            foreach (Door2D door in treasureDoors)
+            {
+                if (!door) continue;
+                
+                door.UnlockFromTreasure();
             }
 
             if (_pointerArrow != null)
