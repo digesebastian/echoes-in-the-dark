@@ -29,8 +29,11 @@ public class Treasure : MonoBehaviour
             _playerState.HasClaimedTreasure = true;
             foreach (Transform exitDoorPos in _exitDoorPositions)
             {
-                Vector3Int doorCell = _tileMap.WorldToCell(exitDoorPos.position);
-                _tileMap.SetTile(doorCell, _openDoorTile);
+                if (exitDoorPos)
+                {
+                    Vector3Int doorCell = _tileMap.WorldToCell(exitDoorPos.position);
+                    _tileMap.SetTile(doorCell, _openDoorTile);
+                }
             }
 
             if (_pointerArrow != null)
