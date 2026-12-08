@@ -15,9 +15,10 @@ A point starting point for the guard which is always at the same position as him
 
 Clean up the behaviour tree
 
-Add a grace window for lasers so that they only set the alarm after 0.5 sec
+Maybe add a grace window for lasers so that they only set the alarm after a tiny window
 
 
 
 
 Bugs:
+Guards don't pathfind in the small area around doors where you can press open
