@@ -73,12 +73,16 @@ PrefabInstance:
       value: Obstacle
       objectReference: {fileID: 0}
     - target: {fileID: 4919175667611436375, guid: 62528244ad46ac841ab4cb621144ee33, type: 3}
+      propertyPath: unlockedLayerName
+      value: Doors
+      objectReference: {fileID: 0}
+    - target: {fileID: 4919175667611436375, guid: 62528244ad46ac841ab4cb621144ee33, type: 3}
       propertyPath: allowTemporaryLock
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6684197457441060495, guid: 62528244ad46ac841ab4cb621144ee33, type: 3}
       propertyPath: m_Name
-      value: ExitDoor Variant
+      value: TreasureDoor
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

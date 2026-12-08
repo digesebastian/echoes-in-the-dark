@@ -296,6 +296,7 @@ public class Door2D : MonoBehaviour
         _isTemporarilyLocked = false;
          
         SetOpen(true, false);
+        SyncLayerWithLockState(updateGrid: true);
     }
     
     public void SetOpen(bool open, bool triggerAutoClose = true)
