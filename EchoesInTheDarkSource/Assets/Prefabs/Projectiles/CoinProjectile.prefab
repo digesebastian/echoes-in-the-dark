@@ -50,9 +50,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   spotlight: {fileID: 7228418088915551070}
   decayTimeTotal: 1.6
-  spotlightMinRadius: 1
-  spotlightMaxRadius: 8
-  spotLightRadiusDelta: 0.2
+  spotlightMinRadius: 1.5
+  spotlightMaxRadius: 9
+  spotLightRadiusDelta: 0.25
   rotationSpeed: 30
 --- !u!50 &4988823383388858831
 Rigidbody2D:

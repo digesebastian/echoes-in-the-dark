@@ -15,7 +15,6 @@
 - [x] Add collision for coin
 
 - [] v2
-	- [] create curve for thrown coin
 	- [x] limit how often/much you can throw coins
 	- [x] add graphic showing you cannot throw more coins atm
 	- [x] move coin throwing controls to arrow keys
@@ -26,8 +25,8 @@
 	- [x] create rock projectile object
 	- [x] allow switching between rock and coin
 	- [x] make rocks and coins spin
-	- [] make coins attract guards more easily
-	- [] make coins attract guards for longer
+	- [x] make coins attract guards more easily
+	- [x] make coins attract guards for longer
 
 ## Footsteps
 
