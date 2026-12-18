@@ -229,7 +229,7 @@ MonoBehaviour:
           m_Value0: 10836390373214543505
           m_Value1: 140142153755535095
         Name: RunningSpeed
-        m_Value: 7
+        m_Value: 6
     - rid: 2041023879163150742
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:

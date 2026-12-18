@@ -21,7 +21,7 @@
 	- [x] Keep charge bar lit
 	
 	
-- [] rock projectile
+- [x] rock projectile
 	- [x] create rock projectile object
 	- [x] allow switching between rock and coin
 	- [x] make rocks and coins spin

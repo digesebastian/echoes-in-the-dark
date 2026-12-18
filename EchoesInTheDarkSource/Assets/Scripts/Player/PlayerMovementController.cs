@@ -15,7 +15,8 @@ namespace Player
             HoldingBreath, // when the player is standing still and pressing sneak
             Walking, // when the player is moving
             Sprinting, // when the player is moving and pressing sprint (if enabled)
-            Sneaking // when the player is moving and pressing sneak
+            Sneaking, // when the player is moving and pressing sneak
+            Dashing, // when the player is dashing
         }
 
         public static event System.Action OnLevelClear;
@@ -26,6 +27,8 @@ namespace Player
 
         public InputAction moveAction;
         public bool useNoSprintControls = true;
+        
+        [SerializeField] private Spotlight spotlight;
 
         [Header("Movement speeds")]
         [SerializeField] private float sneakSpeed = 1f;
@@ -46,8 +49,6 @@ namespace Player
         [SerializeField] private float walkingNoiseDelta = 0.1f;
         [SerializeField] private float sprintingNoiseDelta = 0.2f;
         [SerializeField] private float sneakingNoiseDelta = 0.04f;
-
-        [SerializeField] private Spotlight spotlight;
 
         [Header("Dash Settings")]
         [SerializeField] private float dashSpeed = 20f;
@@ -86,11 +87,6 @@ namespace Player
 
         private void Update()
         {
-            if (_isDashing)
-            {
-                return; // Skip movement updates while dashing
-            }
-    
             Vector2 movementInput = moveAction.ReadValue<Vector2>();  
             
             if (GetDashKey().wasPressedThisFrame && _canDash)
@@ -105,11 +101,14 @@ namespace Player
 
             SpeedState currentSpeedState = GetSpeedState(isMoving, isPressingSprint, isPressingSneak);
 
-            UpdateAnimator(movementInput, currentSpeedState);
             UpdateNoiseEmitted(currentSpeedState);
             spotlight.SetRadius(_noiseEmitted);
+            
+            // skip movement updates if dashing
+            if (_isDashing) {return;}
+            
+            UpdateAnimator(movementInput, currentSpeedState);
             float currentSpeed = GetSpeed(currentSpeedState);
-
             rb.linearVelocity = currentSpeed * movementInput.normalized;
         }
 
@@ -159,6 +158,8 @@ namespace Player
                 SpeedState.Sneaking => sneakingNoiseMax,
                 SpeedState.Walking => walkingNoiseMax,
                 SpeedState.Idle => idleNoiseMax,
+                // while dashing the player's noise should not be high until after the dash finishes
+                SpeedState.Dashing => idleNoiseMax, 
                 _ => noiseMin
             };
 
@@ -178,6 +179,7 @@ namespace Player
                     SpeedState.Sneaking => sneakingNoiseDelta,
                     SpeedState.Walking => walkingNoiseDelta,
                     SpeedState.Idle => idleNoiseDelta,
+                    SpeedState.Dashing => idleNoiseDelta,
                     _ => 0f
                 };
 
@@ -187,6 +189,10 @@ namespace Player
 
         private SpeedState GetSpeedState(bool isMoving, bool isPressingSprint, bool isPressingSneak)
         {
+            if (_isDashing)
+            {
+                return SpeedState.Dashing;
+            }
             if (isPressingSprint)
             {
                 return SpeedState.Sprinting;
