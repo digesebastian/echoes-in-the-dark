@@ -27,16 +27,19 @@ namespace Player
         public InputAction moveAction;
         public bool useNoSprintControls = true;
 
+        [Header("Movement speeds")]
         [SerializeField] private float sneakSpeed = 1f;
         [SerializeField] private float walkSpeed = 5f;
         [SerializeField] private float sprintSpeed = 8f;
 
+        [Header("Noise min and max at different speeds")]
         [SerializeField] private float noiseMin = 0.5f;
         [SerializeField] private float idleNoiseMax = 1f;
         [SerializeField] private float walkingNoiseMax = 4f;
         [SerializeField] private float sprintingNoiseMax = 8f;
         [SerializeField] private float sneakingNoiseMax = 2f;
 
+        [Header("How much noise increases/decreases at different speeds")]
         [SerializeField] private float noiseDecayRate = 0.1f;
         [SerializeField] private float idleNoiseDelta = 0.1f;
         [SerializeField] private float walkingNoiseDelta = 0.1f;
