@@ -496,7 +496,8 @@ MonoBehaviour:
       m_Flags: 8
     m_Flags: 0
     m_Priority: 0
-  projectilePrefab: {fileID: 3692471492693045032, guid: 4ab3d03e17992154781f0f85518c1f03, type: 3}
+  coinPrefab: {fileID: 3692471492693045032, guid: 4ab3d03e17992154781f0f85518c1f03, type: 3}
+  rockPrefab: {fileID: 7193855749459326600, guid: b3123967264b7d7469957aae14592aad, type: 3}
   chargeBar: {fileID: 3276962798955013394}
   chargeBarSprites:
   - {fileID: 6244038568430289735, guid: edc60c710d58bfc4dad4a0dc50a29e75, type: 3}
@@ -513,10 +514,9 @@ MonoBehaviour:
   throwForceMax: 10
   maxChargeTime: 0.7
   pauseTimeAtMaxCharge: 0.3
-  useCoinCooldown: 1
-  useLimitedNumberOfCoins: 0
-  startingCoins: 2
-  coinCooldown: 2
+  useThrowCooldown: 1
+  throwCooldown: 2
+  startingNoOfRocks: 2
 --- !u!114 &3580464513175300290
 MonoBehaviour:
   m_ObjectHideFlags: 0
