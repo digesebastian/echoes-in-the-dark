@@ -10,12 +10,13 @@ namespace Projectiles
         [SerializeField] private float spotlightRadius = 0.1f;
         [SerializeField] private float decayTimeTotal = 1.0f;
         [SerializeField] private float spotLightRadiusDelta = 0.02f;
-
+        [SerializeField] private float rotationSpeed = 10f;
+        
         private Vector2 _target;
         private float _velocity;
         private bool _hasHit;
         public bool HasHit => _hasHit;
-        
+        private bool _shouldRotateRight;
         private float _decayTimeLeft;
 
         // Initializes the coin and throws it
@@ -31,6 +32,7 @@ namespace Projectiles
             spotlight.SetRadius(spotlightRadius);
 
             Vector2 moveDirection = (_target - rb.position).normalized;
+            _shouldRotateRight = moveDirection.x > 0; // looks better to rotate right when throwing right
             rb.linearVelocity = moveDirection * _velocity;
         }
 
@@ -42,6 +44,8 @@ namespace Projectiles
                 return;
             }
 
+            rb.rotation += _shouldRotateRight ? -rotationSpeed : rotationSpeed;
+            
             if (Vector2.Distance(rb.position, _target) < 0.1f)
             {
                 rb.position = _target;

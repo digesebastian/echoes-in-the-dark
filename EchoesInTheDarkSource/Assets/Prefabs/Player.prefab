@@ -496,6 +496,24 @@ MonoBehaviour:
       m_Flags: 8
     m_Flags: 0
     m_Priority: 0
+  changeProjectileAction:
+    m_Name: Change Projectile
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 5ca191ae-1f93-459a-9066-ae2cf4573482
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: bfe04260-6381-4c29-8ec3-db91f8562085
+      m_Path: <Keyboard>/tab
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Change Projectile
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
   coinPrefab: {fileID: 3692471492693045032, guid: 4ab3d03e17992154781f0f85518c1f03, type: 3}
   rockPrefab: {fileID: 7193855749459326600, guid: b3123967264b7d7469957aae14592aad, type: 3}
   chargeBar: {fileID: 3276962798955013394}

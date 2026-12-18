@@ -24,8 +24,8 @@
 	
 - [] rock projectile
 	- [x] create rock projectile object
-	- [] allow switching between rock and coin
-	- [] make rocks and coins spin
+	- [x] allow switching between rock and coin
+	- [x] make rocks and coins spin
 	- [] make coins attract guards more easily
 	- [] make coins attract guards for longer
 

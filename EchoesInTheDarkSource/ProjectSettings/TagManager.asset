@@ -16,6 +16,7 @@ TagManager:
   - CoinProjectile
   - CoinProjectileSpotlight
   - RockProjectile
+  - Guard
   layers:
   - Default
   - TransparentFX

@@ -53,6 +53,7 @@ MonoBehaviour:
   spotlightMinRadius: 1
   spotlightMaxRadius: 8
   spotLightRadiusDelta: 0.2
+  rotationSpeed: 30
 --- !u!50 &4988823383388858831
 Rigidbody2D:
   serializedVersion: 5

@@ -14,6 +14,8 @@ namespace Player
         }
         
         public InputAction throwAction;
+        public InputAction changeProjectileAction;
+        
         private Vector2 _throwDirection;
         // Variables for managing diagonal throwing
         private const float DiagonalGraceTime = 0.08f;
@@ -38,6 +40,7 @@ namespace Player
         private float _throwForce = 0;
         private float _throwKeyHeldTime = 0;
         private float _coinCooldownLeft = 0;
+        private float _rockCooldownLeft = 0;
         private ProjectileType _currentProjectileType;
 
         private void Awake()
@@ -46,21 +49,19 @@ namespace Player
             _playerState.CurrentRocks = startingNoOfRocks;
             _chargeBarRenderer = chargeBar.GetComponent<SpriteRenderer>();
             throwAction.Enable();
+            changeProjectileAction.Enable();
             _currentProjectileType = ProjectileType.Coin;
         }
 
         // Update is called once per frame
         private void Update()
         {
-            if (ChargeOnCooldown())
-            {
-                _coinCooldownLeft -= Time.deltaTime;
-            }
+            LowerCooldowns();
             
             if (throwAction.WasPressedThisFrame())
             {
                 chargeBar.SetActive(true);
-                GrayOutChargeBar(!ChargeOnCooldown());
+                UpdateChargeBarColor(ThrowOnCooldown());
                 if (OutOfRocks())
                 {
                     ShowEmptyChargeBar();
@@ -89,7 +90,7 @@ namespace Player
                 {
                     _chargeBarRenderer.sprite = chargeBarSprites[frameIndex];
                 }
-                GrayOutChargeBar(ChargeOnCooldown());
+                UpdateChargeBarColor(ThrowOnCooldown());
                 
                 // Update last valid throw direction
                 Vector2 newThrowDirection = throwAction.ReadValue<Vector2>().normalized;
@@ -115,17 +116,24 @@ namespace Player
             if (throwAction.WasReleasedThisFrame())
             {
                 chargeBar.SetActive(false);
-                if (ChargeOnCooldown() || OutOfRocks())
+                if (ThrowOnCooldown() || OutOfRocks())
                 {
                     return;
                 }
                 
                 ThrowObject(_throwForce * throwForceMax, _throwDirection);
 
-                if (useThrowCooldown)
+                if (_currentProjectileType == ProjectileType.Rock && !OutOfRocks())
                 {
-                    _coinCooldownLeft = throwCooldown;
+                    _playerState.CurrentRocks--;
                 }
+
+                StartCooldown();
+            }
+
+            if (changeProjectileAction.WasPerformedThisFrame())
+            {
+                SwitchCurrentlySelectedProjectile();
             }
         }
 
@@ -137,9 +145,37 @@ namespace Player
             projectile.Throw(target, 10f);
         }
 
-        private bool ChargeOnCooldown()
+        private bool ThrowOnCooldown()
         {
-            return useThrowCooldown && _coinCooldownLeft > 0;
+            float cooldown = _currentProjectileType == ProjectileType.Coin ? _coinCooldownLeft : _rockCooldownLeft;
+            return useThrowCooldown && cooldown > 0;
+        }
+
+        private void LowerCooldowns()
+        {
+            if (_coinCooldownLeft > 0)
+            {
+                _coinCooldownLeft -= Time.deltaTime;
+            }
+
+            if (_rockCooldownLeft > 0)
+            {
+                _rockCooldownLeft -= Time.deltaTime;
+            }
+        }
+
+        private void StartCooldown()
+        {
+            if (!useThrowCooldown) return;
+
+            if (_currentProjectileType == ProjectileType.Coin)
+            {
+                _coinCooldownLeft = throwCooldown;
+            }
+            else
+            {
+                _rockCooldownLeft = throwCooldown;
+            }
         }
 
         private bool OutOfRocks()
@@ -170,7 +206,7 @@ namespace Player
             }
         }
 
-        private void GrayOutChargeBar(bool shouldGrayOut)
+        private void UpdateChargeBarColor(bool shouldGrayOut)
         {
             _chargeBarRenderer.color = shouldGrayOut ? Color.gray2 : Color.white;
         }
