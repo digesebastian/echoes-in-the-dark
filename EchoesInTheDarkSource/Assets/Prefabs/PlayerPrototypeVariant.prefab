@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: noiseMin
-      value: 3
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: dashSpeed
@@ -27,6 +27,10 @@ PrefabInstance:
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: dashCooldown
       value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: idleNoiseMax
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: noiseDecayRate
@@ -102,7 +106,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7533385971903319126, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_Name
-      value: Player Variant
+      value: PlayerPrototypeVariant
       objectReference: {fileID: 0}
     - target: {fileID: 7533385971903319126, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_Layer

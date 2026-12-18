@@ -11,10 +11,11 @@ namespace Player
     {
         private enum SpeedState
         {
-            Idle,
-            Walking,
-            Sprinting,
-            Sneaking
+            Idle, // when the player is pressing nothing
+            HoldingBreath, // when the player is standing still and pressing sneak
+            Walking, // when the player is moving
+            Sprinting, // when the player is moving and pressing sprint (if enabled)
+            Sneaking // when the player is moving and pressing sneak
         }
 
         public static event System.Action OnLevelClear;
@@ -25,18 +26,19 @@ namespace Player
 
         public InputAction moveAction;
         public bool useNoSprintControls = true;
-        
 
         [SerializeField] private float sneakSpeed = 1f;
         [SerializeField] private float walkSpeed = 5f;
         [SerializeField] private float sprintSpeed = 8f;
 
-        [SerializeField] private float noiseMin = 1f;
+        [SerializeField] private float noiseMin = 0.5f;
+        [SerializeField] private float idleNoiseMax = 1f;
         [SerializeField] private float walkingNoiseMax = 4f;
         [SerializeField] private float sprintingNoiseMax = 8f;
         [SerializeField] private float sneakingNoiseMax = 2f;
 
         [SerializeField] private float noiseDecayRate = 0.1f;
+        [SerializeField] private float idleNoiseDelta = 0.1f;
         [SerializeField] private float walkingNoiseDelta = 0.1f;
         [SerializeField] private float sprintingNoiseDelta = 0.2f;
         [SerializeField] private float sneakingNoiseDelta = 0.04f;
@@ -94,14 +96,14 @@ namespace Player
             }
 
             bool isMoving =  movementInput != Vector2.zero;
-            bool isSprintingInput = !useNoSprintControls && Keyboard.current.shiftKey.isPressed;
-            bool isSneakingInput = !isSprintingInput && GetSneakKey().isPressed;
+            bool isPressingSprint = !useNoSprintControls && Keyboard.current.shiftKey.isPressed;
+            bool isPressingSneak = !isPressingSprint && GetSneakKey().isPressed;
 
-            SpeedState currentSpeedState = GetSpeedState(isMoving, isSprintingInput, isSneakingInput);
+            SpeedState currentSpeedState = GetSpeedState(isMoving, isPressingSprint, isPressingSneak);
 
             UpdateAnimator(movementInput, currentSpeedState);
             UpdateNoiseEmitted(currentSpeedState);
-            spotlight.SetRadius(isSneakingInput ? _noiseEmitted * 0.9f : _noiseEmitted);
+            spotlight.SetRadius(_noiseEmitted);
             float currentSpeed = GetSpeed(currentSpeedState);
 
             rb.linearVelocity = currentSpeed * movementInput.normalized;
@@ -124,7 +126,7 @@ namespace Player
 
         private void UpdateAnimator(Vector2 direction, SpeedState speedState)
         {
-            bool isMoving = speedState != SpeedState.Idle;
+            bool isMoving = speedState is SpeedState.Walking or SpeedState.Sprinting or SpeedState.Sneaking;
             _animator.SetBool(IsMoving, isMoving);
             _animator.SetBool(IsSprinting, speedState == SpeedState.Sprinting);
 
@@ -152,6 +154,7 @@ namespace Player
                 SpeedState.Sprinting => sprintingNoiseMax,
                 SpeedState.Sneaking => sneakingNoiseMax,
                 SpeedState.Walking => walkingNoiseMax,
+                SpeedState.Idle => idleNoiseMax,
                 _ => noiseMin
             };
 
@@ -166,9 +169,10 @@ namespace Player
                 // if not increase the noise according to the speed state
                 currentNoise += speedState switch
                 {
-                    SpeedState.Walking => walkingNoiseDelta,
                     SpeedState.Sprinting => sprintingNoiseDelta,
                     SpeedState.Sneaking => sneakingNoiseDelta,
+                    SpeedState.Walking => walkingNoiseDelta,
+                    SpeedState.Idle => idleNoiseDelta,
                     _ => 0f
                 };
 
@@ -176,17 +180,17 @@ namespace Player
             }
         }
 
-        private SpeedState GetSpeedState(bool isMoving, bool isSprinting, bool isSneaking)
+        private SpeedState GetSpeedState(bool isMoving, bool isPressingSprint, bool isPressingSneak)
         {
-            if (!isMoving)
-            {
-                return SpeedState.Idle;
-            }
-            if (isSprinting)
+            if (isPressingSprint)
             {
                 return SpeedState.Sprinting;
             }
-            return isSneaking ? SpeedState.Sneaking : SpeedState.Walking;
+            if (isMoving)
+            {
+                return isPressingSneak ? SpeedState.Sneaking : SpeedState.Walking;
+            }
+            return isPressingSneak ? SpeedState.HoldingBreath : SpeedState.Idle;
         }
 
         private float GetSpeed(SpeedState state)

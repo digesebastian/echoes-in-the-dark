@@ -163,4 +163,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spotlights.Spotlight
   initialRadius: 5
-  shadowFade: 1.5
+  shadowFade: 0.35
+  soundRipples: {fileID: 0}
