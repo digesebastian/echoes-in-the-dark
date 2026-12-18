@@ -33,15 +33,16 @@ namespace Player
         [SerializeField] private float sprintSpeed = 8f;
 
         [Header("Noise min and max at different speeds")]
-        [SerializeField] private float noiseMin = 0.5f;
-        [SerializeField] private float idleNoiseMax = 1f;
-        [SerializeField] private float walkingNoiseMax = 4f;
+        [SerializeField] private float noiseMin = 2f;
+        [SerializeField] private float idleNoiseMax = 3f;
+        [SerializeField] private float walkingNoiseMax = 7f;
         [SerializeField] private float sprintingNoiseMax = 8f;
-        [SerializeField] private float sneakingNoiseMax = 2f;
+        [SerializeField] private float sneakingNoiseMax = 4f;
 
         [Header("How much noise increases/decreases at different speeds")]
-        [SerializeField] private float noiseDecayRate = 0.1f;
-        [SerializeField] private float idleNoiseDelta = 0.1f;
+        [SerializeField] private float noiseDecayRate = 0.04f;
+        [SerializeField] private float decayRateBelowIdle = 0.02f;
+        [SerializeField] private float idleNoiseDelta = 0.05f;
         [SerializeField] private float walkingNoiseDelta = 0.1f;
         [SerializeField] private float sprintingNoiseDelta = 0.2f;
         [SerializeField] private float sneakingNoiseDelta = 0.04f;
@@ -161,10 +162,11 @@ namespace Player
                 _ => noiseMin
             };
 
+            // if the current noise is higher than the max for the speed state decrease it
             if (currentNoise > noiseMax)
             {
-                // if the current noise is higher than the max for the speed state decrease it
-                currentNoise -= noiseDecayRate;
+                var belowIdleNoiseLevel = currentNoise < idleNoiseMax;
+                currentNoise -= belowIdleNoiseLevel ? decayRateBelowIdle : noiseDecayRate;
                 _noiseEmitted = Mathf.Max(noiseMin, currentNoise);
             }
             else

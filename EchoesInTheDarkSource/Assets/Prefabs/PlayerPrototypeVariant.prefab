@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: noiseMin
-      value: 2.5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: dashSpeed
@@ -33,6 +33,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: idleNoiseDelta
+      value: 0.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: noiseDecayRate
       value: 0.04
       objectReference: {fileID: 0}
@@ -47,6 +51,10 @@ PrefabInstance:
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: walkingNoiseDelta
       value: 0.025
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: decayRateBelowIdle
+      value: 0.015
       objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: sneakingNoiseDelta
