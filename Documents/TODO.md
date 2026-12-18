@@ -20,6 +20,14 @@
 	- [x] add graphic showing you cannot throw more coins atm
 	- [x] move coin throwing controls to arrow keys
 	- [x] Keep charge bar lit
+	
+	
+- [] rock projectile
+	- [x] create rock projectile object
+	- [] allow switching between rock and coin
+	- [] make rocks and coins spin
+	- [] make coins attract guards more easily
+	- [] make coins attract guards for longer
 
 ## Footsteps
 
