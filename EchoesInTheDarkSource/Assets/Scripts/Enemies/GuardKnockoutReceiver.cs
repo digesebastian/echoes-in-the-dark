@@ -8,9 +8,9 @@ namespace Enemies
     {
         [SerializeField] private BehaviorGraphAgent behaviorAgent;
         [SerializeField] private GuardKeyCarrier keyCarrier;
-        [SerializeField] private GuardCooldownCircle cooldownCircle;
         [SerializeField] private float stunDuration = 3f;
 
+        private GuardCooldownCircle _cooldownCircle;
         private Rigidbody2D _rb;
         
         private void Awake()
@@ -21,27 +21,25 @@ namespace Enemies
             if (keyCarrier == null)
                 keyCarrier = GetComponentInParent<GuardKeyCarrier>();
 
-            if (cooldownCircle == null)
-                cooldownCircle = GetComponentInParent<GuardCooldownCircle>();
-            
+            _cooldownCircle = GetComponentInParent<GuardCooldownCircle>();
             _rb = behaviorAgent.GetComponent<Rigidbody2D>(); 
         }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!other.CompareTag("CoinProjectile"))
+            if (!other.CompareTag("RockProjectile"))
                 return;
 
-            CoinProjectile coin = other.GetComponent<CoinProjectile>();
-            if (!coin || coin.HasHit)
+            RockProjectile rock = other.GetComponent<RockProjectile>();
+            if (!rock || rock.HasHit)
                 return;
 
             behaviorAgent.SetVariableValue("IsKnockedOut", true);
             _rb.bodyType = RigidbodyType2D.Kinematic;
 
-            if (cooldownCircle != null)
+            if (_cooldownCircle != null)
             {
-                cooldownCircle.StartStunCooldown(stunDuration);
+                _cooldownCircle.StartStunCooldown(stunDuration);
             }
 
             if (keyCarrier != null)

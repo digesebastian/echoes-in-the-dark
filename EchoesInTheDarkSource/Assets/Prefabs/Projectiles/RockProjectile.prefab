@@ -9,12 +9,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8507041363242134246}
-  - component: {fileID: 3692471492693045032}
   - component: {fileID: 4988823383388858831}
   - component: {fileID: 8516000477904131480}
+  - component: {fileID: 7193855749459326600}
   m_Layer: 7
-  m_Name: CoinProjectile
-  m_TagString: CoinProjectile
+  m_Name: RockProjectile
+  m_TagString: RockProjectile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -36,23 +36,6 @@ Transform:
   - {fileID: 7640779086739295151}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3692471492693045032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5019527686345574170}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 50828decc3195b04f87bb049318f78e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projectile
-  spotlight: {fileID: 7228418088915551070}
-  decayTimeTotal: 1.6
-  spotlightMinRadius: 1
-  spotlightMaxRadius: 8
-  spotLightRadiusDelta: 0.2
 --- !u!50 &4988823383388858831
 Rigidbody2D:
   serializedVersion: 5
@@ -114,7 +97,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.033667818, y: 0.037024803}
+  m_Offset: {x: -0.00072458386, y: -0.0008248985}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -124,8 +107,24 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.4610547, y: 0.29266912}
+  m_Size: {x: 0.37834615, y: 0.37958324}
   m_EdgeRadius: 0
+--- !u!114 &7193855749459326600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5019527686345574170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4001a1ca25034641ae6a6182c64b71f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Projectiles.RockProjectile
+  spotlight: {fileID: 7228418088915551070}
+  spotlightRadius: 0.1
+  decayTimeTotal: 1
+  spotLightRadiusDelta: 0.02
 --- !u!1 &6850106382981380968
 GameObject:
   m_ObjectHideFlags: 0
@@ -137,7 +136,7 @@ GameObject:
   - component: {fileID: 9086156932292813714}
   - component: {fileID: 4482017843722279214}
   m_Layer: 7
-  m_Name: CoinProjectileVisual
+  m_Name: RockProjectileVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -153,7 +152,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8507041363242134246}
@@ -207,7 +206,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7365908552968646844, guid: 62fb5f03b3bad094bae0a63641fc82e4, type: 3}
+  m_Sprite: {fileID: -5898528954481614068, guid: c76e428aa9725df46a2f1be90c162874, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -280,6 +279,10 @@ PrefabInstance:
     - target: {fileID: 9083516124875437872, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_Name
       value: Spotlight
+      objectReference: {fileID: 0}
+    - target: {fileID: 9083516124875437872, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

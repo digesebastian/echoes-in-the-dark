@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 2245901485463910028}
   m_Layer: 6
   m_Name: Guard
-  m_TagString: Untagged
+  m_TagString: Guard
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -285,7 +285,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GuardKnockoutReceiver
   behaviorAgent: {fileID: 5611053292347648286}
   keyCarrier: {fileID: 0}
-  cooldownCircle: {fileID: 0}
   stunDuration: 3
 --- !u!58 &3859234744289681468
 CircleCollider2D:

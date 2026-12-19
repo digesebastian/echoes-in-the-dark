@@ -12,27 +12,27 @@ public partial class GenerateInvestigationPointsAction : Action
 {
     [SerializeReference] public BlackboardVariable<Vector3> Origin;
     [SerializeReference] public BlackboardVariable<List<GameObject>> MidPoints;
-
-    private float _searchRadius;
-    private int _pointsCount;
+    [SerializeReference] public BlackboardVariable<int> PointCount;
+    [SerializeReference] public BlackboardVariable<float> SearchRadius;
     
     protected override Status OnStart()
     {
         if (Origin?.Value == null || MidPoints?.Value == null)
             return Status.Failure;
-
-        _searchRadius = 9f;
-        _pointsCount = 5;
+        
+        // Setting default values 
+        var pointCount = PointCount?.Value ?? 5;
+        var searchRadius = SearchRadius?.Value ?? 9;
         
         Vector2 center = Origin.Value;
 
         // generate random points around the center
-        for (int i = 0; i < _pointsCount; i++)
+        for (int i = 0; i < pointCount; i++)
         {
             Vector2 randomDir = UnityEngine.Random.insideUnitCircle.normalized;
-            Vector2 spawnPos = center + (randomDir * UnityEngine.Random.Range(1f, _searchRadius));
+            Vector2 spawnPos = center + (randomDir * UnityEngine.Random.Range(2f, searchRadius));
             
-            GameObject newPoint = new GameObject($"MidPoint_{i}");
+            GameObject newPoint = new($"MidPoint_{i}");
             newPoint.transform.position = spawnPos;
             MidPoints.Value.Add(newPoint);
         }
