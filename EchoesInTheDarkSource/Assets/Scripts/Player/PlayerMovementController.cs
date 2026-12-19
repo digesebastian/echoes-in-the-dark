@@ -1,3 +1,4 @@
+using System;
 using Spotlights;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,7 +17,6 @@ namespace Player
             Walking, // when the player is moving
             Sprinting, // when the player is moving and pressing sprint (if enabled)
             Sneaking, // when the player is moving and pressing sneak
-            Dashing, // when the player is dashing
         }
 
         public static event System.Action OnLevelClear;
@@ -41,6 +41,7 @@ namespace Player
         [SerializeField] private float walkingNoiseMax = 7f;
         [SerializeField] private float sprintingNoiseMax = 8f;
         [SerializeField] private float sneakingNoiseMax = 4f;
+        [SerializeField] private float afterDashNoiseMax = 8f;
 
         [Header("How much noise increases/decreases at different speeds")]
         [SerializeField] private float noiseDecayRate = 0.04f;
@@ -49,6 +50,7 @@ namespace Player
         [SerializeField] private float walkingNoiseDelta = 0.1f;
         [SerializeField] private float sprintingNoiseDelta = 0.2f;
         [SerializeField] private float sneakingNoiseDelta = 0.04f;
+        [SerializeField] private float afterDashNoiseDelta = 0.04f;
 
         [Header("Dash Settings")]
         [SerializeField] private float dashSpeed = 20f;
@@ -56,9 +58,12 @@ namespace Player
         [SerializeField] private bool useDashCooldown = true;
         [SerializeField] private float dashCooldown = 1f;
         [SerializeField] private TrailRenderer trailRenderer;
-
+        [SerializeField] private float afterDashNoiseDuration = 1f;
+        
         private bool _canDash = true;
         private bool _isDashing;
+        private bool _isEmittingNoiseAfterDash;
+        private float _afterDashNoiseDurationLeft;
 
         private Animator _animator;
 
@@ -87,6 +92,9 @@ namespace Player
 
         private void Update()
         {
+            // skip movement updates if dashing
+            if (_isDashing) {return;}
+            
             Vector2 movementInput = moveAction.ReadValue<Vector2>();  
             
             if (GetDashKey().wasPressedThisFrame && _canDash)
@@ -104,8 +112,12 @@ namespace Player
             UpdateNoiseEmitted(currentSpeedState);
             spotlight.SetRadius(_noiseEmitted);
             
-            // skip movement updates if dashing
-            if (_isDashing) {return;}
+            // decrement duration for emitting noise after dash
+            if (_isEmittingNoiseAfterDash)
+            {
+                _afterDashNoiseDurationLeft -= Time.deltaTime;
+                if (_afterDashNoiseDurationLeft <= 0) _isEmittingNoiseAfterDash = false;
+            }
             
             UpdateAnimator(movementInput, currentSpeedState);
             float currentSpeed = GetSpeed(currentSpeedState);
@@ -151,16 +163,21 @@ namespace Player
         {
             var currentNoise = _noiseEmitted;
 
-            // find the maximum noise emittable at this speed state
-            var noiseMax = speedState switch
+            if (_isEmittingNoiseAfterDash)
             {
-                SpeedState.Sprinting => sprintingNoiseMax,
-                SpeedState.Sneaking => sneakingNoiseMax,
-                SpeedState.Walking => walkingNoiseMax,
-                SpeedState.Idle => idleNoiseMax,
-                // while dashing the player's noise should not be high until after the dash finishes
-                SpeedState.Dashing => idleNoiseMax, 
-                _ => noiseMin
+                currentNoise += afterDashNoiseDelta;
+                _noiseEmitted = Mathf.Min(afterDashNoiseMax, currentNoise);
+                return;
+            }
+
+            // find the maximum emittable noise level, and noise level increase for the current speed state
+            var (noiseMax, increaseRate) = speedState switch
+            {
+                SpeedState.Sprinting => (sprintingNoiseMax, sprintingNoiseDelta),
+                SpeedState.Sneaking => (sneakingNoiseMax, sneakingNoiseDelta),
+                SpeedState.Walking => (walkingNoiseMax, walkingNoiseDelta),
+                SpeedState.Idle => (idleNoiseMax, idleNoiseDelta),
+                _ => (noiseMin, 0)
             };
 
             // if the current noise is higher than the max for the speed state decrease it
@@ -173,26 +190,13 @@ namespace Player
             else
             {
                 // if not increase the noise according to the speed state
-                currentNoise += speedState switch
-                {
-                    SpeedState.Sprinting => sprintingNoiseDelta,
-                    SpeedState.Sneaking => sneakingNoiseDelta,
-                    SpeedState.Walking => walkingNoiseDelta,
-                    SpeedState.Idle => idleNoiseDelta,
-                    SpeedState.Dashing => idleNoiseDelta,
-                    _ => 0f
-                };
-
+                currentNoise += increaseRate;
                 _noiseEmitted = Mathf.Min(currentNoise, noiseMax);
             }
         }
 
         private SpeedState GetSpeedState(bool isMoving, bool isPressingSprint, bool isPressingSneak)
         {
-            if (_isDashing)
-            {
-                return SpeedState.Dashing;
-            }
             if (isPressingSprint)
             {
                 return SpeedState.Sprinting;
@@ -241,6 +245,8 @@ namespace Player
 
             rb.linearVelocity = Vector2.zero;
             _isDashing = false;
+            _isEmittingNoiseAfterDash = true;
+            _afterDashNoiseDurationLeft = afterDashNoiseDuration;
 
             if (useDashCooldown)
             {

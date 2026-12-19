@@ -420,7 +420,7 @@ MonoBehaviour:
   sneakSpeed: 2
   walkSpeed: 5
   sprintSpeed: 8
-  noiseMin: 1
+  noiseMin: 2
   idleNoiseMax: 2
   walkingNoiseMax: 4
   sprintingNoiseMax: 8
