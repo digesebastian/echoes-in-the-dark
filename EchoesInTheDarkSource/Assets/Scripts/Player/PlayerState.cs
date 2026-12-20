@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using Unity.Behavior;
 using UnityEngine;
 
@@ -6,16 +7,29 @@ namespace Player
 {
     public class PlayerState : MonoBehaviour
     {
-        public int CurrentRocks { get; set; } = 0;
+        [SerializeReference] public TMP_Text noOfRocksText;
+
+        private int _currentRocks = 0;
+        public int CurrentRocks
+        {
+            get => _currentRocks;
+            set
+            {
+                _currentRocks = value;
+                if (noOfRocksText)
+                {
+                    noOfRocksText.text = "x " + _currentRocks;
+                }
+            }
+        }
 
         private Vector2 _facingDirection = Vector2.down;
-        private bool _hasClaimedTreasure = false;
-
         public Vector2 FacingDirection  {
             get => _facingDirection;
             set => _facingDirection = value.normalized; 
         }
 
+        private bool _hasClaimedTreasure = false;
         public bool HasClaimedTreasure
         {
             get => _hasClaimedTreasure;
