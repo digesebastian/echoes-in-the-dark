@@ -7,6 +7,9 @@ namespace Player
 {
     public class PlayerState : MonoBehaviour
     {
+        public static PlayerState Instance { get; private set; }
+        private void Awake() { Instance = this; }
+        
         [SerializeReference] public TMP_Text noOfRocksText;
 
         private int _currentRocks = 0;

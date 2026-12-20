@@ -4,13 +4,11 @@ using UnityEngine.Tilemaps;
 
 public class Treasure : MonoBehaviour
 {
-    [SerializeField] private PlayerState _playerState;
     [SerializeField] private Transform[] _exitDoorPositions;
     [SerializeField] private Door2D[] treasureDoors;
     [SerializeField] private Tilemap _tileMap;
     [SerializeField] private TileBase _openDoorTile;
     [SerializeField] private TreasurePointerArrow _pointerArrow;
-
 
     private Animator _animator;
     private bool _isOpened;
@@ -28,7 +26,7 @@ public class Treasure : MonoBehaviour
         if (!_isOpened && other.gameObject.CompareTag("Player"))
         {
             _isOpened = true;
-            _playerState.HasClaimedTreasure = true;
+            PlayerState.Instance.HasClaimedTreasure = true;
             foreach (Transform exitDoorPos in _exitDoorPositions)
             {
                 if (exitDoorPos)
