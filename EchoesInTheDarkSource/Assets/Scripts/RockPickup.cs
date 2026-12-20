@@ -7,7 +7,6 @@ public class RockPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log(other.gameObject.tag);
         if (other.gameObject.CompareTag("Player"))
         {
             PlayerState.Instance.CurrentRocks += noOfRocks;
