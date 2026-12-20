@@ -124,6 +124,22 @@ PrefabInstance:
       propertyPath: m_SortingLayerID
       value: 996407313
       objectReference: {fileID: 0}
+    - target: {fileID: 7509411828303563038, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Size.x
+      value: 0.59944034
+      objectReference: {fileID: 0}
+    - target: {fileID: 7509411828303563038, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Size.y
+      value: 0.96993023
+      objectReference: {fileID: 0}
+    - target: {fileID: 7509411828303563038, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.0036152601
+      objectReference: {fileID: 0}
+    - target: {fileID: 7509411828303563038, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.1012871
+      objectReference: {fileID: 0}
     - target: {fileID: 7533385971903319126, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_Name
       value: PlayerPrototypeVariant

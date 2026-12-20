@@ -122,9 +122,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectiles.RockProjectile
   spotlight: {fileID: 7228418088915551070}
-  spotlightRadius: 0.1
+  spotlightRadius: 1
   decayTimeTotal: 1
   spotLightRadiusDelta: 0.02
+  rotationSpeed: 10
 --- !u!1 &6850106382981380968
 GameObject:
   m_ObjectHideFlags: 0
@@ -226,7 +227,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_Color.b
-      value: 0.42075467
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_Color.g
@@ -234,7 +235,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_Color.r
-      value: 0.9852385
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5293987339129074876, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_LocalPosition.x
