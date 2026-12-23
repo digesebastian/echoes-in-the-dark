@@ -49,7 +49,7 @@ public class MinimapFogOfWar : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (player || minimapCamera)
+        if (!player || !minimapCamera)
             return;
 
         // 1. Keep MinimapCamera centered on the player

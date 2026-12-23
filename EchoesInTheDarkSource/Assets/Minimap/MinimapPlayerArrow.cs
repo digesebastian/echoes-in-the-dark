@@ -26,7 +26,7 @@ namespace Minimap
 
         private void LateUpdate()
         {
-            if (_player || Time.deltaTime <= 0f)
+            if (!_player || Time.deltaTime <= 0f)
                 return;
 
             Vector3 currentPos = _player.position;
