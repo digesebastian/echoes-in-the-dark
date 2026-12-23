@@ -336,7 +336,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 3480925220878512633}
         m_TargetAssemblyTypeName: UICanvas, Assembly-CSharp
-        m_MethodName: RestartLevel
+        m_MethodName: RestartFromBeginning
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

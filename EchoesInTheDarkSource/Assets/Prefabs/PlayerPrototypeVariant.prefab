@@ -136,10 +136,30 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7533385971903319126, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2323909042696730263}
     - targetCorrespondingSourceObject: {fileID: 1647959190278170493, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8346478363503581491}
   m_SourcePrefab: {fileID: 100100000, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+--- !u!1 &3805402043047841680 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7533385971903319126, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+  m_PrefabInstance: {fileID: 6648569103258534854}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2323909042696730263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3805402043047841680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 158bf86b87fcea749bc9d9cba356187c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Checkpoints.PlayerCheckpoint
 --- !u!1 &5375833926566814907 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1647959190278170493, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
