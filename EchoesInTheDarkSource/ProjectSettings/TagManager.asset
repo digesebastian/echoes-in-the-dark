@@ -55,6 +55,12 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: FloorText
+    uniqueID: 2187033081
+    locked: 0
+  - name: Footstep
+    uniqueID: 3952189497
+    locked: 0
   - name: Projectile
     uniqueID: 2298506393
     locked: 0
