@@ -253,11 +253,7 @@ MonoBehaviour:
           m_Value0: 4915092845647478988
           m_Value1: 3840221878668453443
         Name: deterministic_points
-        m_Value:
-        - {fileID: 0}
-        - {fileID: 0}
-        - {fileID: 0}
-        - {fileID: 0}
+        m_Value: []
 --- !u!114 &-7923625430151772349
 MonoBehaviour:
   m_ObjectHideFlags: 0
