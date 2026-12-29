@@ -8,8 +8,19 @@ namespace Player
     public class PlayerState : MonoBehaviour
     {
         public static PlayerState Instance { get; private set; }
-        private void Awake() { Instance = this; }
-        
+
+        private void Awake()
+        {
+            Instance = this;
+            if (rockInventoryCounter && coinInventoryCounter)
+            {
+                rockInventoryCounter.SetActive(false);
+                coinInventoryCounter.SetActive(true);
+            }
+        }
+
+        [SerializeReference] public GameObject rockInventoryCounter;
+        [SerializeReference] public GameObject coinInventoryCounter;
         [SerializeReference] public TMP_Text noOfRocksText;
         
         // Currently selected projectile
@@ -24,12 +35,24 @@ namespace Player
         }
         public void SwitchCurrentlySelectedProjectile()
         {
-            _currentProjectileType = _currentProjectileType switch
+            if (_currentProjectileType == ProjectileType.Coin)
             {
-                ProjectileType.Coin => ProjectileType.Rock,
-                ProjectileType.Rock => ProjectileType.Coin,
-                _ => _currentProjectileType
-            };
+                _currentProjectileType = ProjectileType.Rock;
+                if (rockInventoryCounter && coinInventoryCounter)
+                {
+                    coinInventoryCounter.SetActive(false);
+                    rockInventoryCounter.SetActive(true);
+                }
+            }
+            else
+            {
+                _currentProjectileType = ProjectileType.Coin;
+                if (rockInventoryCounter && coinInventoryCounter)
+                {
+                    rockInventoryCounter.SetActive(false);
+                    coinInventoryCounter.SetActive(true);
+                }
+            }
         }
         
         // Current number of rocks
