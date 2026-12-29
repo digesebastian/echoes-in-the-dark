@@ -1,6 +1,5 @@
-using System;
-using TMPro;
 using Unity.Behavior;
+using TMPro;
 using UnityEngine;
 
 namespace Player
@@ -55,7 +54,7 @@ namespace Player
         
         private void Start()
         {
-            NotifyGuardsTreasureStolen(false);
+            NotifyGuardsTreasureStolen(_hasClaimedTreasure);
         }
     }
 }

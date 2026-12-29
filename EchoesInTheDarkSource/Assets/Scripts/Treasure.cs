@@ -1,3 +1,4 @@
+using Checkpoints;
 using Player;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -21,37 +22,56 @@ public class Treasure : MonoBehaviour
             _pointerArrow = FindFirstObjectByType<TreasurePointerArrow>();
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    private void Start()
+    {
+        if (CheckpointState.IsTreasureSaved())
+        {
+            ApplyOpenedState();
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (!_isOpened && other.gameObject.CompareTag("Player"))
         {
-            _isOpened = true;
-            PlayerState.Instance.HasClaimedTreasure = true;
-            foreach (Transform exitDoorPos in _exitDoorPositions)
-            {
-                if (exitDoorPos)
-                {
-                    Vector3Int doorCell = _tileMap.WorldToCell(exitDoorPos.position);
-                    _tileMap.SetTile(doorCell, _openDoorTile);
-                }
-            }
-
-            foreach (Door2D door in treasureDoors)
-            {
-                if (!door) continue;
-                
-                door.UnlockFromTreasure();
-            }
-
-            if (_pointerArrow != null)
-            {
-                if (_exitDoorPositions != null && _exitDoorPositions.Length > 0)
-                    _pointerArrow.SetExitDoorTarget(_exitDoorPositions[0]);
-
-                _pointerArrow.OnTreasureCollected();
-            }
-
-            _animator.SetTrigger("Open");
+            CheckpointState.MarkTreasureCollected();
+            ApplyOpenedState();
         }
+    }
+
+    private void ApplyOpenedState()
+    {
+        if (_isOpened) return;
+        _isOpened = true;
+
+        if (_playerState != null)
+            PlayerState.Instance.HasClaimedTreasure = true;
+
+        foreach (Transform exitDoorPos in _exitDoorPositions)
+        {
+            if (exitDoorPos)
+            {
+                Vector3Int doorCell = _tileMap.WorldToCell(exitDoorPos.position);
+                _tileMap.SetTile(doorCell, _openDoorTile);
+            }
+        }
+
+        foreach (Door2D door in treasureDoors)
+        {
+            if (!door) continue;
+
+            door.UnlockFromTreasure();
+        }
+
+        if (_pointerArrow != null)
+        {
+            if (_exitDoorPositions != null && _exitDoorPositions.Length > 0)
+                _pointerArrow.SetExitDoorTarget(_exitDoorPositions[0]);
+
+            _pointerArrow.OnTreasureCollected();
+        }
+
+        if (_animator != null)
+            _animator.SetTrigger("Open");
     }
 }
