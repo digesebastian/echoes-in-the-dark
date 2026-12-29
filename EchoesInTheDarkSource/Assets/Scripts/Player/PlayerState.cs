@@ -11,7 +11,28 @@ namespace Player
         private void Awake() { Instance = this; }
         
         [SerializeReference] public TMP_Text noOfRocksText;
-
+        
+        // Currently selected projectile
+        private ProjectileType _currentProjectileType = ProjectileType.Coin;
+        public bool hasRocksSelected()
+        {
+            return _currentProjectileType == ProjectileType.Rock;
+        }
+        public bool hasCoinSelected()
+        {
+            return _currentProjectileType == ProjectileType.Coin;
+        }
+        public void SwitchCurrentlySelectedProjectile()
+        {
+            _currentProjectileType = _currentProjectileType switch
+            {
+                ProjectileType.Coin => ProjectileType.Rock,
+                ProjectileType.Rock => ProjectileType.Coin,
+                _ => _currentProjectileType
+            };
+        }
+        
+        // Current number of rocks
         private int _currentRocks = 0;
         public int CurrentRocks
         {
@@ -26,12 +47,14 @@ namespace Player
             }
         }
 
+        // Facing direction
         private Vector2 _facingDirection = Vector2.down;
         public Vector2 FacingDirection  {
             get => _facingDirection;
             set => _facingDirection = value.normalized; 
         }
 
+        // Whether treasure is claimed
         private bool _hasClaimedTreasure = false;
         public bool HasClaimedTreasure
         {
@@ -56,6 +79,12 @@ namespace Player
         private void Start()
         {
             NotifyGuardsTreasureStolen(false);
+        }
+        
+        private enum ProjectileType
+        {
+            Coin,
+            Rock
         }
     }
 }
