@@ -244,12 +244,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc45a4c7c5c6fce4095d9fd5ac4cb510, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Treasure
-  _playerState: {fileID: 0}
   _exitDoorPositions:
   - {fileID: 0}
   - {fileID: 0}
+  treasureDoors: []
   _tileMap: {fileID: 0}
   _openDoorTile: {fileID: 11400000, guid: 7fcad0669b2db634394ec819bf2dd322, type: 2}
+  _pointerArrow: {fileID: 0}
 --- !u!95 &984065825046673764
 Animator:
   serializedVersion: 7
