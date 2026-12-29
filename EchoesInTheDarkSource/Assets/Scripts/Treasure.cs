@@ -5,6 +5,7 @@ using UnityEngine.Tilemaps;
 
 public class Treasure : MonoBehaviour
 {
+    [SerializeField] private PlayerState _playerState;
     [SerializeField] private Transform[] _exitDoorPositions;
     [SerializeField] private Door2D[] treasureDoors;
     [SerializeField] private Tilemap _tileMap;
