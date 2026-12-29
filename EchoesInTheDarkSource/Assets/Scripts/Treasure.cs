@@ -11,8 +11,6 @@ public class Treasure : MonoBehaviour
     [SerializeField] private TileBase _openDoorTile;
     [SerializeField] private TreasurePointerArrow _pointerArrow;
 
-    private bool _isOpened;
-
     private void Awake()
     {
         if (_pointerArrow == null)
@@ -29,7 +27,7 @@ public class Treasure : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!_isOpened && other.gameObject.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Player"))
         {
             CheckpointState.MarkTreasureCollected();
             ApplyOpenedState();
@@ -38,11 +36,7 @@ public class Treasure : MonoBehaviour
 
     private void ApplyOpenedState()
     {
-        if (_isOpened) return;
-        _isOpened = true;
-
-        if (_playerState != null)
-            PlayerState.Instance.HasClaimedTreasure = true;
+        PlayerState.Instance.HasClaimedTreasure = true;
 
         foreach (Transform exitDoorPos in _exitDoorPositions)
         {
@@ -62,13 +56,12 @@ public class Treasure : MonoBehaviour
 
         if (_pointerArrow != null)
         {
-            if (_exitDoorPositions != null && _exitDoorPositions.Length > 0)
+            if (_exitDoorPositions != null && _exitDoorPositions.Length > 0) {
                 _pointerArrow.SetExitDoorTarget(_exitDoorPositions[0]);
-
-                _pointerArrow.OnTreasureCollected();
             }
-            
-            Destroy(gameObject);
+            _pointerArrow.OnTreasureCollected();
         }
+        
+        gameObject.SetActive(false);
     }
 }
