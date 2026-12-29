@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using Unity.Behavior;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Player
 {
@@ -17,11 +18,13 @@ namespace Player
                 rockInventoryCounter.SetActive(false);
                 coinInventoryCounter.SetActive(true);
             }
+            SetTreasureSpriteClaimed(false);
         }
 
         [SerializeReference] public GameObject rockInventoryCounter;
         [SerializeReference] public GameObject coinInventoryCounter;
         [SerializeReference] public TMP_Text noOfRocksText;
+        [SerializeReference] public Image treasureSprite;
         
         // Currently selected projectile
         private ProjectileType _currentProjectileType = ProjectileType.Coin;
@@ -88,7 +91,10 @@ namespace Player
                 _hasClaimedTreasure = value;
 
                 if (_hasClaimedTreasure)
+                {
                     NotifyGuardsTreasureStolen(true);
+                    SetTreasureSpriteClaimed(true);
+                }
             }
         }
         
@@ -97,6 +103,13 @@ namespace Player
             BehaviorGraphAgent agent = FindFirstObjectByType<BehaviorGraphAgent>();
             if (agent != null)
                 agent.SetVariableValue("PlayerClaimedTreasure", value);
+        }
+
+        private void SetTreasureSpriteClaimed(bool value)
+        {
+            if (!treasureSprite) return;
+            
+            treasureSprite.color =  value ? Color.white : Color.gray5;
         }
         
         private void Start()

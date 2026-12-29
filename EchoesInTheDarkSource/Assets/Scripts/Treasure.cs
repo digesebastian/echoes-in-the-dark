@@ -10,13 +10,10 @@ public class Treasure : MonoBehaviour
     [SerializeField] private TileBase _openDoorTile;
     [SerializeField] private TreasurePointerArrow _pointerArrow;
 
-    private Animator _animator;
     private bool _isOpened;
 
     private void Awake()
     {
-        _animator = GetComponent<Animator>();
-
         if (_pointerArrow == null)
             _pointerArrow = FindFirstObjectByType<TreasurePointerArrow>();
     }
@@ -50,8 +47,8 @@ public class Treasure : MonoBehaviour
 
                 _pointerArrow.OnTreasureCollected();
             }
-
-            _animator.SetTrigger("Open");
+            
+            Destroy(gameObject);
         }
     }
 }
