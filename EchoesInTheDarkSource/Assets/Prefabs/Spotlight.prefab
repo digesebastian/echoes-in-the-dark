@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5125653293077478477}
   m_Layer: 0
   m_Name: Spotlight
-  m_TagString: CoinProjectileSpotlight
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -76,7 +76,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 1
+  m_PointLightOuterRadius: 3
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -163,4 +163,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spotlights.Spotlight
   initialRadius: 5
-  shadowFade: 1.5
+  shadowFade: 0.3
+  soundRipples: {fileID: 0}

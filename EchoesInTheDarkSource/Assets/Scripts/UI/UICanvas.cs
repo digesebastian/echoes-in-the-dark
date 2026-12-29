@@ -29,7 +29,9 @@ public class UICanvas : MonoBehaviour
     
     private void Update()
     {
+        #if UNITY_EDITOR
         if (Keyboard.current.oKey.wasPressedThisFrame) settingsPanel.SetActive(!settingsPanel.activeSelf);
+        #endif
     }
     
     public void SetGuardPlayerDetection(bool value)
@@ -61,7 +63,7 @@ public class UICanvas : MonoBehaviour
         deathScreenPanel.SetActive(true);
     }
 
-    public void ShowLevelClearScreen()
+    private void ShowLevelClearScreen()
     {
         levelClearScreenPanel.SetActive(true);
     }

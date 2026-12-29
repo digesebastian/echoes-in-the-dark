@@ -1,3 +1,4 @@
+using System;
 using Spotlights;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,10 +12,11 @@ namespace Player
     {
         private enum SpeedState
         {
-            Idle,
-            Walking,
-            Sprinting,
-            Sneaking
+            Idle, // when the player is pressing nothing
+            HoldingBreath, // when the player is standing still and pressing sneak
+            Walking, // when the player is moving
+            Sprinting, // when the player is moving and pressing sprint (if enabled)
+            Sneaking, // when the player is moving and pressing sneak
         }
 
         public static event System.Action OnLevelClear;
@@ -22,26 +24,34 @@ namespace Player
         Rigidbody2D rb;
 
         private PlayerState _playerState;
+        private CharacterAudio _characterAudio;
 
         public InputAction moveAction;
         public bool useNoSprintControls = true;
         
+        [SerializeField] private Spotlight spotlight;
 
+        [Header("Movement speeds")]
         [SerializeField] private float sneakSpeed = 1f;
         [SerializeField] private float walkSpeed = 5f;
         [SerializeField] private float sprintSpeed = 8f;
 
-        [SerializeField] private float noiseMin = 1f;
-        [SerializeField] private float walkingNoiseMax = 4f;
+        [Header("Noise min and max at different speeds")]
+        [SerializeField] private float noiseMin = 2f;
+        [SerializeField] private float idleNoiseMax = 3f;
+        [SerializeField] private float walkingNoiseMax = 7f;
         [SerializeField] private float sprintingNoiseMax = 8f;
-        [SerializeField] private float sneakingNoiseMax = 2f;
+        [SerializeField] private float sneakingNoiseMax = 4f;
+        [SerializeField] private float afterDashNoiseMax = 8f;
 
-        [SerializeField] private float noiseDecayRate = 0.1f;
+        [Header("How much noise increases/decreases at different speeds")]
+        [SerializeField] private float noiseDecayRate = 0.04f;
+        [SerializeField] private float decayRateBelowIdle = 0.02f;
+        [SerializeField] private float idleNoiseDelta = 0.05f;
         [SerializeField] private float walkingNoiseDelta = 0.1f;
         [SerializeField] private float sprintingNoiseDelta = 0.2f;
         [SerializeField] private float sneakingNoiseDelta = 0.04f;
-
-        [SerializeField] private Spotlight spotlight;
+        [SerializeField] private float afterDashNoiseDelta = 0.04f;
 
         [Header("Dash Settings")]
         [SerializeField] private float dashSpeed = 20f;
@@ -49,9 +59,12 @@ namespace Player
         [SerializeField] private bool useDashCooldown = true;
         [SerializeField] private float dashCooldown = 1f;
         [SerializeField] private TrailRenderer trailRenderer;
-
+        [SerializeField] private float afterDashNoiseDuration = 1f;
+        
         private bool _canDash = true;
         private bool _isDashing;
+        private bool _isEmittingNoiseAfterDash;
+        private float _afterDashNoiseDurationLeft;
 
         private Animator _animator;
 
@@ -74,17 +87,16 @@ namespace Player
             _noiseEmitted = noiseMin;
 
             _playerState = GetComponent<PlayerState>();
+            _characterAudio = GetComponent<CharacterAudio>();
 
             moveAction.Enable();
         }
 
         private void Update()
         {
-            if (_isDashing)
-            {
-                return; // Skip movement updates while dashing
-            }
-    
+            // skip movement updates if dashing
+            if (_isDashing) {return;}
+            
             Vector2 movementInput = moveAction.ReadValue<Vector2>();  
             
             if (GetDashKey().wasPressedThisFrame && _canDash)
@@ -94,16 +106,23 @@ namespace Player
             }
 
             bool isMoving =  movementInput != Vector2.zero;
-            bool isSprintingInput = !useNoSprintControls && Keyboard.current.shiftKey.isPressed;
-            bool isSneakingInput = !isSprintingInput && GetSneakKey().isPressed;
+            bool isPressingSprint = !useNoSprintControls && Keyboard.current.shiftKey.isPressed;
+            bool isPressingSneak = !isPressingSprint && GetSneakKey().isPressed;
 
-            SpeedState currentSpeedState = GetSpeedState(isMoving, isSprintingInput, isSneakingInput);
+            SpeedState currentSpeedState = GetSpeedState(isMoving, isPressingSprint, isPressingSneak);
 
-            UpdateAnimator(movementInput, currentSpeedState);
             UpdateNoiseEmitted(currentSpeedState);
-            spotlight.SetRadius(isSneakingInput ? _noiseEmitted * 0.9f : _noiseEmitted);
+            spotlight.SetRadius(_noiseEmitted);
+            
+            // decrement duration for emitting noise after dash
+            if (_isEmittingNoiseAfterDash)
+            {
+                _afterDashNoiseDurationLeft -= Time.deltaTime;
+                if (_afterDashNoiseDurationLeft <= 0) _isEmittingNoiseAfterDash = false;
+            }
+            
+            UpdateAnimator(movementInput, currentSpeedState);
             float currentSpeed = GetSpeed(currentSpeedState);
-
             rb.linearVelocity = currentSpeed * movementInput.normalized;
         }
 
@@ -124,7 +143,7 @@ namespace Player
 
         private void UpdateAnimator(Vector2 direction, SpeedState speedState)
         {
-            bool isMoving = speedState != SpeedState.Idle;
+            bool isMoving = speedState is SpeedState.Walking or SpeedState.Sprinting or SpeedState.Sneaking;
             _animator.SetBool(IsMoving, isMoving);
             _animator.SetBool(IsSprinting, speedState == SpeedState.Sprinting);
 
@@ -141,52 +160,57 @@ namespace Player
                 _animator.SetFloat(PreviousVerticalMovement, _playerState.FacingDirection.y);
             }
         }
-
+        
         private void UpdateNoiseEmitted(SpeedState speedState)
         {
             var currentNoise = _noiseEmitted;
+            float floorMultiplier = _characterAudio != null ? _characterAudio.CurrentCircleMultiplier : 1f;
 
-            // find the maximum noise emittable at this speed state
-            var noiseMax = speedState switch
+            if (_isEmittingNoiseAfterDash)
             {
-                SpeedState.Sprinting => sprintingNoiseMax,
-                SpeedState.Sneaking => sneakingNoiseMax,
-                SpeedState.Walking => walkingNoiseMax,
-                _ => noiseMin
+                currentNoise += afterDashNoiseDelta;
+                _noiseEmitted = Mathf.Min(afterDashNoiseMax, currentNoise); // Multiply by floorMultiplier too if you want louder dashes on noisy floors
+                return;
+            }
+
+            // Scale only movement noise caps by the current floor tier
+            var (noiseMax, increaseRate) = speedState switch
+            {
+                SpeedState.Sprinting => (sprintingNoiseMax * floorMultiplier, sprintingNoiseDelta),
+                SpeedState.Sneaking  => (sneakingNoiseMax * floorMultiplier, sneakingNoiseDelta),
+                SpeedState.Walking   => (walkingNoiseMax * floorMultiplier, walkingNoiseDelta),
+                SpeedState.Idle      => (idleNoiseMax, idleNoiseDelta),
+                _                    => (noiseMin, 0f)
             };
 
+            // Prevent quiet floors from shrinking below noiseMin (HoldingBreath)
+            noiseMax = Mathf.Max(noiseMin, noiseMax);
+
+            // If current noise is higher than the target max, decay smoothly toward noiseMax
             if (currentNoise > noiseMax)
             {
-                // if the current noise is higher than the max for the speed state decrease it
-                currentNoise -= noiseDecayRate;
-                _noiseEmitted = Mathf.Max(noiseMin, currentNoise);
+                var belowIdleNoiseLevel = currentNoise < idleNoiseMax;
+                currentNoise -= belowIdleNoiseLevel ? decayRateBelowIdle : noiseDecayRate;
+                _noiseEmitted = Mathf.Max(noiseMax, currentNoise);
             }
             else
             {
-                // if not increase the noise according to the speed state
-                currentNoise += speedState switch
-                {
-                    SpeedState.Walking => walkingNoiseDelta,
-                    SpeedState.Sprinting => sprintingNoiseDelta,
-                    SpeedState.Sneaking => sneakingNoiseDelta,
-                    _ => 0f
-                };
-
+                currentNoise += increaseRate;
                 _noiseEmitted = Mathf.Min(currentNoise, noiseMax);
             }
         }
 
-        private SpeedState GetSpeedState(bool isMoving, bool isSprinting, bool isSneaking)
+        private SpeedState GetSpeedState(bool isMoving, bool isPressingSprint, bool isPressingSneak)
         {
-            if (!isMoving)
-            {
-                return SpeedState.Idle;
-            }
-            if (isSprinting)
+            if (isPressingSprint)
             {
                 return SpeedState.Sprinting;
             }
-            return isSneaking ? SpeedState.Sneaking : SpeedState.Walking;
+            if (isMoving)
+            {
+                return isPressingSneak ? SpeedState.Sneaking : SpeedState.Walking;
+            }
+            return isPressingSneak ? SpeedState.HoldingBreath : SpeedState.Idle;
         }
 
         private float GetSpeed(SpeedState state)
@@ -226,6 +250,8 @@ namespace Player
 
             rb.linearVelocity = Vector2.zero;
             _isDashing = false;
+            _isEmittingNoiseAfterDash = true;
+            _afterDashNoiseDurationLeft = afterDashNoiseDuration;
 
             if (useDashCooldown)
             {

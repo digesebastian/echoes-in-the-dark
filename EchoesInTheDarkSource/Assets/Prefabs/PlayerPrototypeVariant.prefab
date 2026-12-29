@@ -12,6 +12,14 @@ PrefabInstance:
       propertyPath: volumeMultiplier
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: noiseMin
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: dashSpeed
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 579325884249724577, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -29,20 +37,24 @@ PrefabInstance:
       value: 0.21960784
       objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
-      propertyPath: noiseMin
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
-      propertyPath: dashSpeed
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: sneakSpeed
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: dashCooldown
       value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: dashDuration
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: idleNoiseMax
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: idleNoiseDelta
+      value: 0.015
       objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: noiseDecayRate
@@ -61,20 +73,36 @@ PrefabInstance:
       value: 0.025
       objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: decayRateBelowIdle
+      value: 0.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: sneakingNoiseDelta
       value: 0.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: afterDashNoiseDelta
+      value: 0.025
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: afterDashNoiseDuration
+      value: 0.55
       objectReference: {fileID: 0}
     - target: {fileID: 3276962798955013394, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3328110546195481807, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3505015222913705362, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.2
+      value: -5.97
       objectReference: {fileID: 0}
     - target: {fileID: 3505015222913705362, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -10.83
+      value: -5.45
       objectReference: {fileID: 0}
     - target: {fileID: 3505015222913705362, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_LocalPosition.z
@@ -110,11 +138,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4052543637876981453, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_SortingLayer
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4052543637876981453, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_SortingLayerID
       value: 996407313
+      objectReference: {fileID: 0}
+    - target: {fileID: 7509411828303563038, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Size.x
+      value: 0.59944034
+      objectReference: {fileID: 0}
+    - target: {fileID: 7509411828303563038, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Size.y
+      value: 0.96993023
+      objectReference: {fileID: 0}
+    - target: {fileID: 7509411828303563038, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.0036152601
+      objectReference: {fileID: 0}
+    - target: {fileID: 7509411828303563038, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.1012871
+      objectReference: {fileID: 0}
+    - target: {fileID: 7533385971903319126, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Name
+      value: PlayerPrototypeVariant
       objectReference: {fileID: 0}
     - target: {fileID: 5025475942767043842, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_LocalScale.x

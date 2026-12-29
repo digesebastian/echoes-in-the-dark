@@ -50,6 +50,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   spotlight: {fileID: 7228418088915551070}
   decayTimeTotal: 1.6
+  pulseCycles: 2
   spotlightMinRadius: 1.5
   spotlightMaxRadius: 9
   spotLightRadiusDelta: 0.25
@@ -281,6 +282,10 @@ PrefabInstance:
     - target: {fileID: 9083516124875437872, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_Name
       value: Spotlight
+      objectReference: {fileID: 0}
+    - target: {fileID: 9083516124875437872, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+      propertyPath: m_TagString
+      value: CoinProjectileSpotlight
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

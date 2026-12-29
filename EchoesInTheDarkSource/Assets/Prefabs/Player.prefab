@@ -421,10 +421,12 @@ MonoBehaviour:
   walkSpeed: 5
   sprintSpeed: 8
   noiseMin: 2
+  idleNoiseMax: 2
   walkingNoiseMax: 4
   sprintingNoiseMax: 8
   sneakingNoiseMax: 3
   noiseDecayRate: 0.08
+  idleNoiseDelta: 0.1
   walkingNoiseDelta: 0.08
   sprintingNoiseDelta: 0.15
   sneakingNoiseDelta: 0.04
@@ -777,6 +779,10 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
+      propertyPath: m_PointLightInnerRadius
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: m_ApplyToSortingLayers.Array.size
       value: 6
       objectReference: {fileID: 0}
@@ -787,10 +793,6 @@ PrefabInstance:
     - target: {fileID: 4570131984341724188, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: 'm_ApplyToSortingLayers.Array.data[5]'
       value: 895801471
-      objectReference: {fileID: 0}
-    - target: {fileID: 5125653293077478477, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
-      propertyPath: shadowFade
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5125653293077478477, guid: 5aba4a1d923457549a3f4c73ed78bb1c, type: 3}
       propertyPath: soundRipples

@@ -20,7 +20,7 @@ public partial class HandleCoinCollisionAction : Action
 
         if (!coin) return Status.Failure;
         
-        if (!coin.HasHit || IsPlayerInRadius) return Status.Success;
+        if (IsPlayerInRadius) return Status.Success;
             
         GameObject coinPoint = new("CoinPoint");
         coinPoint.transform.position = coin.transform.position;
