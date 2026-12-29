@@ -20,6 +20,22 @@ PrefabInstance:
       propertyPath: dashSpeed
       value: 14
       objectReference: {fileID: 0}
+    - target: {fileID: 579325884249724577, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
+    - target: {fileID: 579325884249724577, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Color.b
+      value: 0.6901961
+      objectReference: {fileID: 0}
+    - target: {fileID: 579325884249724577, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Color.g
+      value: 0.9490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 579325884249724577, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Color.r
+      value: 0.21960784
+      objectReference: {fileID: 0}
     - target: {fileID: 1371596413561342461, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: sneakSpeed
       value: 3
@@ -148,6 +164,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerPrototypeVariant
       objectReference: {fileID: 0}
+    - target: {fileID: 5025475942767043842, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5025475942767043842, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7533385971903319126, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      propertyPath: m_Name
+      value: PlayerPrototypeVariant
+      objectReference: {fileID: 0}
     - target: {fileID: 7533385971903319126, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
       propertyPath: m_Layer
       value: 11
@@ -155,5 +183,48 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7533385971903319126, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2323909042696730263}
+    - targetCorrespondingSourceObject: {fileID: 1647959190278170493, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8346478363503581491}
   m_SourcePrefab: {fileID: 100100000, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+--- !u!1 &3805402043047841680 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7533385971903319126, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+  m_PrefabInstance: {fileID: 6648569103258534854}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2323909042696730263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3805402043047841680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 158bf86b87fcea749bc9d9cba356187c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Checkpoints.PlayerCheckpoint
+--- !u!1 &5375833926566814907 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1647959190278170493, guid: 904742295e8bd7c419551f6281a34b53, type: 3}
+  m_PrefabInstance: {fileID: 6648569103258534854}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8346478363503581491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5375833926566814907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f375b1a8ba3f2c54bb387fdcfde2d209, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Minimap.MinimapPlayerArrow
+  angleOffset: -90
+  turnSpeed: 720
+  minMoveSpeed: 0.05

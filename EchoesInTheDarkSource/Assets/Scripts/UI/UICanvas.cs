@@ -1,4 +1,5 @@
 using System;
+using Checkpoints;
 using Player;
 using Unity.Behavior;
 using UnityEngine;
@@ -70,5 +71,11 @@ public class UICanvas : MonoBehaviour
     public void RestartLevel()
     {
         gameManager.RestartLevel();
+    }
+    
+    public void RestartFromBeginning()
+    {
+        CheckpointState.Clear();
+        RestartLevel();
     }
 }

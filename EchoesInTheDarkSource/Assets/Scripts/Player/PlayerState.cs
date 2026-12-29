@@ -1,6 +1,5 @@
-using System;
-using TMPro;
 using Unity.Behavior;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -114,7 +113,7 @@ namespace Player
         
         private void Start()
         {
-            NotifyGuardsTreasureStolen(false);
+            NotifyGuardsTreasureStolen(_hasClaimedTreasure);
         }
         
         private enum ProjectileType

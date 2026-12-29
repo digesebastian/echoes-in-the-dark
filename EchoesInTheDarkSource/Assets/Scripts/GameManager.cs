@@ -1,4 +1,5 @@
 using System;
+using Checkpoints;
 using Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -24,6 +25,7 @@ public class GameManager : MonoBehaviour
     {
         LaserEmitter.OnGameOver -= HandleGameOver;
         MonitorPlayerCollisionAction.OnGameOver -= HandleGameOver;
+        PlayerMovementController.OnLevelClear -= HandleLevelClear;
     }
 
     private void HandleGameOver()
@@ -44,6 +46,9 @@ public class GameManager : MonoBehaviour
     {
         if (_isGameOver) return;
         _isGameOver = true;
+        
+        // Clear checkpoints so replaying starts from the beginning
+        CheckpointState.Clear();
 
         // Pause gameplay and lock player input
         Time.timeScale = 0f;
