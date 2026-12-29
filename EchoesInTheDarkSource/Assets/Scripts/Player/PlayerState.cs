@@ -1,4 +1,3 @@
-using System;
 using Unity.Behavior;
 using UnityEngine;
 
@@ -38,7 +37,7 @@ namespace Player
         
         private void Start()
         {
-            NotifyGuardsTreasureStolen(false);
+            NotifyGuardsTreasureStolen(_hasClaimedTreasure);
         }
     }
 }
