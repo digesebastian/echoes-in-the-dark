@@ -8,6 +8,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 461852737567314382, guid: b034666dda1c3544295c8156063fa2ed, type: 3}
+      propertyPath: m_Radius
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 461852737567314382, guid: b034666dda1c3544295c8156063fa2ed, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 6143
+      objectReference: {fileID: 0}
+    - target: {fileID: 461852737567314382, guid: b034666dda1c3544295c8156063fa2ed, type: 3}
+      propertyPath: m_IncludeLayers.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3215201237560851833, guid: b034666dda1c3544295c8156063fa2ed, type: 3}
       propertyPath: m_Name
       value: Special Key

@@ -65,6 +65,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4919175667611436375, guid: 62528244ad46ac841ab4cb621144ee33, type: 3}
+      propertyPath: requiredKeyId
+      value: TreasureKey
+      objectReference: {fileID: 0}
+    - target: {fileID: 4919175667611436375, guid: 62528244ad46ac841ab4cb621144ee33, type: 3}
       propertyPath: enemiesCanOpen
       value: 0
       objectReference: {fileID: 0}
@@ -83,6 +87,18 @@ PrefabInstance:
     - target: {fileID: 6684197457441060495, guid: 62528244ad46ac841ab4cb621144ee33, type: 3}
       propertyPath: m_Name
       value: TreasureDoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069816906816898383, guid: 62528244ad46ac841ab4cb621144ee33, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069816906816898383, guid: 62528244ad46ac841ab4cb621144ee33, type: 3}
+      propertyPath: m_Color.g
+      value: 0.54131067
+      objectReference: {fileID: 0}
+    - target: {fileID: 9069816906816898383, guid: 62528244ad46ac841ab4cb621144ee33, type: 3}
+      propertyPath: m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

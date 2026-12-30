@@ -246,6 +246,7 @@ GameObject:
   - component: {fileID: 4192621817121935373}
   - component: {fileID: 7509411828303563038}
   - component: {fileID: 2328859103406808985}
+  - component: {fileID: 2973294136857108983}
   m_Layer: 11
   m_Name: Player
   m_TagString: Player
@@ -417,6 +418,7 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   useNoSprintControls: 1
+  spotlight: {fileID: 1474451079496453907}
   sneakSpeed: 2
   walkSpeed: 5
   sprintSpeed: 8
@@ -425,17 +427,20 @@ MonoBehaviour:
   walkingNoiseMax: 4
   sprintingNoiseMax: 8
   sneakingNoiseMax: 3
+  afterDashNoiseMax: 8
   noiseDecayRate: 0.08
+  decayRateBelowIdle: 0.02
   idleNoiseDelta: 0.1
   walkingNoiseDelta: 0.08
   sprintingNoiseDelta: 0.15
   sneakingNoiseDelta: 0.04
-  spotlight: {fileID: 1474451079496453907}
+  afterDashNoiseDelta: 0.04
   dashSpeed: 20
   dashDuration: 0.2
   useDashCooldown: 1
   dashCooldown: 1
   trailRenderer: {fileID: 2328859103406808985}
+  afterDashNoiseDuration: 1
 --- !u!114 &271773968144178313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -549,6 +554,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa5a2c08de7d90640b224a71d818c672, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerState
+  noOfRocksText: {fileID: 0}
 --- !u!114 &-4830593183265662996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -766,6 +772,22 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &2973294136857108983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7533385971903319126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c5f77df5bc02dd46811505626345036, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory2D
+  lockDoorKey: 113
+  temporaryLockDuration: 6
+  lockAbilityCooldown: 8
+  requiredLockAbilityKeyId: 
 --- !u!1001 &6005470881346909022
 PrefabInstance:
   m_ObjectHideFlags: 0
