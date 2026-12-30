@@ -125,6 +125,12 @@ public class Door2D : MonoBehaviour
 
     void Update()
     {
+        if (_playerInRange && WasTempLockPressed())
+        {
+            ToggleTemporaryLock();
+            return;
+        }
+
         if (_playerInRange && WasInteractPressed())
         {
             if (_isTemporarilyLocked)
@@ -156,6 +162,19 @@ public class Door2D : MonoBehaviour
         }
     }
 
+    private bool WasTempLockPressed()
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame)
+            return true;
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetKeyDown(KeyCode.Q))
+            return true;
+#endif
+        return false;
+    }
+
     private bool WasInteractPressed()
     {
 #if ENABLE_INPUT_SYSTEM
@@ -167,6 +186,39 @@ public class Door2D : MonoBehaviour
             return true;
 #endif
         return false;
+    }
+
+    public bool ToggleTemporaryLock()
+    {
+        if (_isTemporarilyLocked)
+        {
+            CancelTemporaryLock();
+            return true;
+        }
+
+        if (!allowTemporaryLock || isLocked)
+            return false;
+
+        if (_nearbyPlayerInventory == null || !_nearbyPlayerInventory.HasKey(requiredKeyId))
+            return false;
+
+        return TriggerTemporaryLock(enemyUnlockDuration);
+    }
+
+    public void CancelTemporaryLock()
+    {
+        if (!_isTemporarilyLocked && _tempLockRoutine == null)
+            return;
+
+        if (_tempLockRoutine != null)
+        {
+            StopCoroutine(_tempLockRoutine);
+            _tempLockRoutine = null;
+        }
+
+        CancelAllEnemyUnlocks();
+        _isTemporarilyLocked = false;
+        SyncLayerWithLockState(updateGrid: true);
     }
 
     public bool TriggerTemporaryLock(float duration)
@@ -294,11 +346,11 @@ public class Door2D : MonoBehaviour
     {
         isLocked = false;
         _isTemporarilyLocked = false;
-         
+
         SetOpen(true, false);
         SyncLayerWithLockState(updateGrid: true);
     }
-    
+
     public void SetOpen(bool open, bool triggerAutoClose = true)
     {
         if (open && EffectivelyLocked) return;
