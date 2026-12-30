@@ -8,6 +8,7 @@ namespace Projectiles
         [SerializeField] private Spotlight spotlight;
         
         [SerializeField] private float decayTimeTotal = 2.0f;
+        [SerializeField, Range(1, 5)] private int pulseCycles = 2;
         [SerializeField] private float spotlightMinRadius = 0.1f;
         [SerializeField] private float spotlightMaxRadius = 5f;
         [SerializeField] private float spotLightRadiusDelta = 0.02f;
@@ -19,6 +20,7 @@ namespace Projectiles
         public bool HasHit => _hasHit;
         private bool _shouldRotateRight;
         private float _decayTimeLeft;
+        private int _cyclesLeft;
 
         // Initializes the coin and throws it
         public override void Throw(Vector2 target, float velocity)
@@ -29,6 +31,7 @@ namespace Projectiles
             _velocity = velocity;
             _hasHit = false;
             _decayTimeLeft = decayTimeTotal;
+            _cyclesLeft = pulseCycles;
 
             spotlight.SetRadius(spotlightMinRadius);
 
@@ -78,7 +81,15 @@ namespace Projectiles
 
             if (_decayTimeLeft <= 0f)
             {
-                Destroy(gameObject);
+                _cyclesLeft--;
+                if (_cyclesLeft <= 0)
+                {
+                    Destroy(gameObject);
+                }
+                else
+                {
+                    _decayTimeLeft = decayTimeTotal;
+                }
             }
         }
 

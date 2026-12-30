@@ -49,6 +49,6 @@ MonoBehaviour:
   nodeRadius: 0.1
   unwalkableMask:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 8200
   agentClearance: 0.5
   drawGridGizmos: 1

@@ -7,12 +7,6 @@ namespace Player
 {
     public class Thrower : MonoBehaviour
     {
-        private enum ProjectileType
-        {
-            Coin,
-            Rock
-        }
-        
         public InputAction throwAction;
         public InputAction changeProjectileAction;
         
@@ -41,7 +35,6 @@ namespace Player
         private float _throwKeyHeldTime = 0;
         private float _coinCooldownLeft = 0;
         private float _rockCooldownLeft = 0;
-        private ProjectileType _currentProjectileType;
 
         private void Awake()
         {
@@ -50,7 +43,6 @@ namespace Player
             _chargeBarRenderer = chargeBar.GetComponent<SpriteRenderer>();
             throwAction.Enable();
             changeProjectileAction.Enable();
-            _currentProjectileType = ProjectileType.Coin;
         }
 
         // Update is called once per frame
@@ -123,7 +115,7 @@ namespace Player
                 
                 ThrowObject(_throwForce * throwForceMax, _throwDirection);
 
-                if (_currentProjectileType == ProjectileType.Rock && !OutOfRocks())
+                if (_playerState.hasRocksSelected() && !OutOfRocks())
                 {
                     _playerState.CurrentRocks--;
                 }
@@ -133,7 +125,7 @@ namespace Player
 
             if (changeProjectileAction.WasPerformedThisFrame())
             {
-                SwitchCurrentlySelectedProjectile();
+                _playerState.SwitchCurrentlySelectedProjectile();
             }
         }
 
@@ -147,7 +139,7 @@ namespace Player
 
         private bool ThrowOnCooldown()
         {
-            float cooldown = _currentProjectileType == ProjectileType.Coin ? _coinCooldownLeft : _rockCooldownLeft;
+            float cooldown = _playerState.hasCoinSelected() ? _coinCooldownLeft : _rockCooldownLeft;
             return useThrowCooldown && cooldown > 0;
         }
 
@@ -168,7 +160,7 @@ namespace Player
         {
             if (!useThrowCooldown) return;
 
-            if (_currentProjectileType == ProjectileType.Coin)
+            if (_playerState.hasCoinSelected())
             {
                 _coinCooldownLeft = throwCooldown;
             }
@@ -180,30 +172,12 @@ namespace Player
 
         private bool OutOfRocks()
         {
-            return _currentProjectileType == ProjectileType.Rock && _playerState.CurrentRocks == 0;
-        }
-
-        private void SwitchCurrentlySelectedProjectile()
-        {
-            if (_currentProjectileType == ProjectileType.Coin)
-            {
-                _currentProjectileType = ProjectileType.Rock;
-            }
-            else if (_currentProjectileType == ProjectileType.Rock)
-            {
-                _currentProjectileType = ProjectileType.Coin;
-            }
+            return _playerState.hasRocksSelected() && _playerState.CurrentRocks == 0;
         }
 
         private ProjectileBase GetCurrentPrefab()
         {
-            switch (_currentProjectileType)
-            {
-                case ProjectileType.Coin:
-                    return coinPrefab;
-                default:
-                    return rockPrefab;
-            }
+            return _playerState.hasCoinSelected() ? coinPrefab : rockPrefab;
         }
 
         private void UpdateChargeBarColor(bool shouldGrayOut)

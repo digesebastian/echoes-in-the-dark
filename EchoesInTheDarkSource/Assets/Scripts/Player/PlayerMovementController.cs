@@ -24,6 +24,7 @@ namespace Player
         Rigidbody2D rb;
 
         private PlayerState _playerState;
+        private CharacterAudio _characterAudio;
 
         public InputAction moveAction;
         public bool useNoSprintControls = true;
@@ -86,6 +87,7 @@ namespace Player
             _noiseEmitted = noiseMin;
 
             _playerState = GetComponent<PlayerState>();
+            _characterAudio = GetComponent<CharacterAudio>();
 
             moveAction.Enable();
         }
@@ -158,38 +160,41 @@ namespace Player
                 _animator.SetFloat(PreviousVerticalMovement, _playerState.FacingDirection.y);
             }
         }
-
+        
         private void UpdateNoiseEmitted(SpeedState speedState)
         {
             var currentNoise = _noiseEmitted;
+            float floorMultiplier = _characterAudio != null ? _characterAudio.CurrentCircleMultiplier : 1f;
 
             if (_isEmittingNoiseAfterDash)
             {
                 currentNoise += afterDashNoiseDelta;
-                _noiseEmitted = Mathf.Min(afterDashNoiseMax, currentNoise);
+                _noiseEmitted = Mathf.Min(afterDashNoiseMax, currentNoise); // Multiply by floorMultiplier too if you want louder dashes on noisy floors
                 return;
             }
 
-            // find the maximum emittable noise level, and noise level increase for the current speed state
+            // Scale only movement noise caps by the current floor tier
             var (noiseMax, increaseRate) = speedState switch
             {
-                SpeedState.Sprinting => (sprintingNoiseMax, sprintingNoiseDelta),
-                SpeedState.Sneaking => (sneakingNoiseMax, sneakingNoiseDelta),
-                SpeedState.Walking => (walkingNoiseMax, walkingNoiseDelta),
-                SpeedState.Idle => (idleNoiseMax, idleNoiseDelta),
-                _ => (noiseMin, 0)
+                SpeedState.Sprinting => (sprintingNoiseMax * floorMultiplier, sprintingNoiseDelta),
+                SpeedState.Sneaking  => (sneakingNoiseMax * floorMultiplier, sneakingNoiseDelta),
+                SpeedState.Walking   => (walkingNoiseMax * floorMultiplier, walkingNoiseDelta),
+                SpeedState.Idle      => (idleNoiseMax, idleNoiseDelta),
+                _                    => (noiseMin, 0f)
             };
 
-            // if the current noise is higher than the max for the speed state decrease it
+            // Prevent quiet floors from shrinking below noiseMin (HoldingBreath)
+            noiseMax = Mathf.Max(noiseMin, noiseMax);
+
+            // If current noise is higher than the target max, decay smoothly toward noiseMax
             if (currentNoise > noiseMax)
             {
                 var belowIdleNoiseLevel = currentNoise < idleNoiseMax;
                 currentNoise -= belowIdleNoiseLevel ? decayRateBelowIdle : noiseDecayRate;
-                _noiseEmitted = Mathf.Max(noiseMin, currentNoise);
+                _noiseEmitted = Mathf.Max(noiseMax, currentNoise);
             }
             else
             {
-                // if not increase the noise according to the speed state
                 currentNoise += increaseRate;
                 _noiseEmitted = Mathf.Min(currentNoise, noiseMax);
             }
