@@ -37,6 +37,10 @@ PrefabInstance:
       value: SpecialKey
       objectReference: {fileID: 0}
     - target: {fileID: 3597809722324059336, guid: 7dd22f25c72849f488e2a8c798673b7d, type: 3}
+      propertyPath: lockedLayerName
+      value: Obstacle
+      objectReference: {fileID: 0}
+    - target: {fileID: 3597809722324059336, guid: 7dd22f25c72849f488e2a8c798673b7d, type: 3}
       propertyPath: consumeKeyOnUnlock
       value: 1
       objectReference: {fileID: 0}

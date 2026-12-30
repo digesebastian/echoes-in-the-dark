@@ -1015,7 +1015,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -48}
-  m_SizeDelta: {x: 75, y: 100}
+  m_SizeDelta: {x: 20, y: 15}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &2452640596886086649
 CanvasRenderer:
@@ -1045,7 +1045,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -8280892129696796923, guid: f4e4315b63782cd4883892a5c7473bfe, type: 3}
+  m_Sprite: {fileID: 1652702241626460964, guid: 9c2ce143803968844ad45798100fef6b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1071,7 +1071,7 @@ MonoBehaviour:
   treasureTransform: {fileID: 0}
   exitDoorTransform: {fileID: 0}
   arrowRect: {fileID: 2172155673599490079}
-  topCenterOffset: {x: 0, y: -48}
+  distanceFromPlayer: 1.2
   spriteUpAngleOffset: 0
   worldCamera: {fileID: 0}
   treasureCollected: 0

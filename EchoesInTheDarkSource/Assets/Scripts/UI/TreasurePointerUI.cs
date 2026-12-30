@@ -7,9 +7,9 @@ public class TreasurePointerArrow : MonoBehaviour
     [SerializeField] private Transform treasureTransform;
     [SerializeField] private Transform exitDoorTransform;
 
-    [Header("Top-Center HUD Anchor")]
+    [Header("Player-Orbit Positioning")]
     [SerializeField] private RectTransform arrowRect;
-    [SerializeField] private Vector2 topCenterOffset = new Vector2(0f, -48f);
+    [SerializeField] private float distanceFromPlayer = 1.2f;
     [SerializeField] private float spriteUpAngleOffset = 0f;
     [SerializeField] private Camera worldCamera;
 
@@ -25,27 +25,6 @@ public class TreasurePointerArrow : MonoBehaviour
 
         if (worldCamera == null)
             worldCamera = Camera.main;
-
-        ApplyTopCenterAnchor();
-    }
-
-    private void OnValidate()
-    {
-        if (arrowRect == null)
-            arrowRect = GetComponent<RectTransform>();
-
-        ApplyTopCenterAnchor();
-    }
-
-    public void ApplyTopCenterAnchor()
-    {
-        if (arrowRect == null)
-            return;
-
-        arrowRect.anchorMin = new Vector2(0.5f, 1f);
-        arrowRect.anchorMax = new Vector2(0.5f, 1f);
-        arrowRect.pivot = new Vector2(0.5f, 1f);
-        arrowRect.anchoredPosition = topCenterOffset;
     }
 
     public void OnTreasureCollected()
@@ -60,52 +39,37 @@ public class TreasurePointerArrow : MonoBehaviour
 
     private void LateUpdate()
     {
-        ApplyTopCenterAnchor();
-
         Transform activeTarget = treasureCollected ? exitDoorTransform : treasureTransform;
-        if (activeTarget == null || !activeTarget.gameObject.activeInHierarchy)
+        if (activeTarget == null || !activeTarget.gameObject.activeInHierarchy || playerTransform == null)
         {
-            if (gameObject.activeSelf)
-                gameObject.SetActive(false);
+            gameObject.SetActive(false);
             return;
         }
 
-        if (playerTransform != null && hideWhenTargetReached)
+        Vector2 toTarget = activeTarget.position - playerTransform.position;
+        float dist = toTarget.magnitude;
+
+        if (hideWhenTargetReached && dist <= reachedDistance)
         {
-            float dist = Vector2.Distance(playerTransform.position, activeTarget.position);
-            bool shouldShow = dist > reachedDistance;
-            if (gameObject.activeSelf != shouldShow)
-                gameObject.SetActive(shouldShow);
-            if (!shouldShow)
-                return;
+            gameObject.SetActive(false);
+            return;
         }
-        else if (!gameObject.activeSelf)
-        {
-            gameObject.SetActive(true);
-        }
+
+        gameObject.SetActive(true);
 
         if (worldCamera == null)
             worldCamera = Camera.main;
 
-        Vector3 direction = GetDirectionToTarget(activeTarget);
-        if (direction.sqrMagnitude > 0.0001f)
-        {
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f + spriteUpAngleOffset;
-            arrowRect.localRotation = Quaternion.Euler(0f, 0f, angle);
-        }
-    }
+        if (dist < 0.0001f)
+            return;
 
-    private Vector3 GetDirectionToTarget(Transform target)
-    {
-        if (playerTransform != null)
-            return target.position - playerTransform.position;
+        Vector2 dir = toTarget / dist;
+        Vector3 worldPos = playerTransform.position + (Vector3)(dir * distanceFromPlayer);
+        Vector3 screenPos = worldCamera.WorldToScreenPoint(worldPos);
 
-        if (worldCamera != null)
-        {
-            Vector3 targetScreen = worldCamera.WorldToScreenPoint(target.position);
-            return targetScreen - arrowRect.position;
-        }
+        arrowRect.position = new Vector3(screenPos.x, screenPos.y, 0f);
 
-        return target.position - arrowRect.position;
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f + spriteUpAngleOffset;
+        arrowRect.localRotation = Quaternion.Euler(0f, 0f, angle);
     }
 }
